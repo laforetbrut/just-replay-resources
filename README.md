@@ -1,14 +1,16 @@
-# vyrriox skills
+# Just Replay resources
 
-Agent Skills for my Minecraft mods. A skill is a folder of instructions that teaches an AI assistant how to use a mod.
+Resources for [Just Replay](https://www.curseforge.com/minecraft/mc-mods/just-replay): the Agent Skill that lets an AI assistant make
+films with the mod, and ready emotes for your actors. A skill is a folder of instructions that teaches an AI assistant how
+to use a mod.
 
-[Français](#skills-vyrriox-français)
+[Français](#ressources-just-replay-français)
 
 ## Skills
 
 | Skill | What it does | Made for | Download |
 |---|---|---|---|
-| [just-replay](skills/just-replay) | Makes films and pictures from your replays: cameras, actors, lights, titles, music, photos and exports. Also helps set the mod up, and picks a video format that fits your screen | Just Replay 1.4.0 | [just-replay.zip](https://github.com/laforetbrut/vyrriox-skills/raw/main/downloads/just-replay.zip) |
+| [just-replay](skills/just-replay) | Makes films and pictures from your replays: cameras, actors, lights, titles, music, photos and exports. Also helps set the mod up, and picks a video format that fits your screen | Just Replay 1.4.0 | [just-replay.zip](https://github.com/laforetbrut/just-replay-resources/raw/main/downloads/just-replay.zip) |
 
 The skill follows the version of the mod: with another version, some tools may be missing or work differently.
 
@@ -43,16 +45,17 @@ Author: vyrriox
 
 ---
 
-# Skills vyrriox (Français)
+# Ressources Just Replay (Français)
 
-Des Agent Skills pour mes mods Minecraft. Une skill est un dossier de consignes qui apprend à un assistant IA à se servir
-d'un mod.
+Des ressources pour [Just Replay](https://www.curseforge.com/minecraft/mc-mods/just-replay) : la skill qui permet à un
+assistant IA de faire des films avec le mod, et des émotes prêtes pour tes acteurs. Une skill est un dossier de consignes
+qui apprend à un assistant IA à se servir d'un mod.
 
 ## Skills disponibles
 
 | Skill | Ce qu'elle fait | Prévue pour | Téléchargement |
 |---|---|---|---|
-| [just-replay](skills/just-replay) | Fait des films et des images à partir de tes replays : caméras, acteurs, lumières, titres, musique, photos et exports. Aide aussi à configurer le mod, et choisit un format vidéo adapté à ton écran | Just Replay 1.4.0 | [just-replay.zip](https://github.com/laforetbrut/vyrriox-skills/raw/main/downloads/just-replay.zip) |
+| [just-replay](skills/just-replay) | Fait des films et des images à partir de tes replays : caméras, acteurs, lumières, titres, musique, photos et exports. Aide aussi à configurer le mod, et choisit un format vidéo adapté à ton écran | Just Replay 1.4.0 | [just-replay.zip](https://github.com/laforetbrut/just-replay-resources/raw/main/downloads/just-replay.zip) |
 
 La skill suit la version du mod : avec une autre version, certains outils peuvent manquer ou marcher autrement.
 
