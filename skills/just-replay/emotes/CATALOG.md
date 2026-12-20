@@ -1,182 +1,229 @@
-# Animation catalog / Catalogue des animations
+# Emote catalog
 
-Every emote of `emotes/` (file `af_<name>.json`), written by `scripts/anims.py`; generated from it, do not edit by hand.
-Toutes les animations de `emotes/` (fichier `af_<nom>.json`), écrites par `scripts/anims.py` ; généré depuis lui, ne pas modifier à la main.
+Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_EMOTE` is the name without
+`.json`. What each one is for: `references/emotes.md`.
 
-| Name | Plays | What it does |
-|---|---|---|
-| `idle` | loop |  |
-| `idle_bounce` | loop |  |
-| `talk_a` | loop | the dirt in the right hand stays under the chin |
-| `talk_b` | loop | the microphone under the mouth, the face stays clear |
-| `mic` | loop |  |
-| `present_left` | once, holds the last pose |  |
-| `arms_crossed` | once, holds the last pose |  |
-| `shrug` | once, holds the last pose |  |
-| `facepalm` | once, holds the last pose |  |
-| `shock` | once, holds the last pose |  |
-| `laugh` | loop |  |
-| `wave_big` | loop |  |
-| `clap` | loop |  |
-| `fist_shake` | loop |  |
-| `cheer` | loop | pixels of the player model in one block (it is drawn at 15/16) |
-| `eat` | loop |  |
-| `caught` | once, holds the last pose |  |
-| `sommelier` | loop |  |
-| `flail` | loop |  |
-| `look_down` | once, holds the last pose |  |
-| `offer` | once, holds the last pose | the jar is in the left hand, at the chest; the right hand spreads the cream |
-| `cream` | loop |  |
-| `hair` | once, holds the last pose |  |
-| `biceps` | once, holds the last pose |  |
-| `finger_guns` | loop |  |
-| `nope` | loop |  |
-| `sit_up_shock` | once, holds the last pose |  |
-| `pet` | loop |  |
-| `slow_look` | once, holds the last pose |  |
-| `serve` | loop |  |
-| `type` | loop |  |
-| `type_tired` | loop |  |
-| `sip` | loop |  |
-| `vampire` | once, holds the last pose |  |
-| `slash` | once, holds the last pose |  |
-| `innocent` | loop |  |
-| `evil` | loop |  |
-| `salute` | once, holds the last pose |  |
-| `strain` | once, holds the last pose | one head thrust for each step |
-| `splatted` | once, holds the last pose | the arm opened with ry: the hammer leans away from him, clear of the head and the crown |
-| `hammer_idle` | loop |  |
-| `smash` | once, holds the last pose | the bouquet at chest height, leaning away, flowers under the chin |
-| `smitten` | loop |  |
-| `propose` | once, holds the last pose |  |
-| `topple` | once, holds the last pose |  |
-| `soaked` | loop |  |
-| `whistle` | once, holds the last pose |  |
-| `freeze_run` | once, holds the last pose |  |
-| `freeze_step` | once, holds the last pose |  |
-| `no_breath` | once, holds the last pose |  |
-| `shy` | loop |  |
-| `statue` | once, holds the last pose |  |
-| `write` | loop | the book in the right hand, the left finger runs along the lines |
-| `count` | loop |  |
-| `eureka` | once, holds the last pose |  |
-| `tell_a` | loop |  |
-| `listen` | loop |  |
-| `bored` | loop |  |
-| `asleep` | loop |  |
-| `pose_peace` | once, holds the last pose |  |
-| `pose_hero` | once, holds the last pose |  |
-| `pose_up` | once, holds the last pose |  |
-| `pose_lean` | once, holds the last pose |  |
-| `shiver` | loop | frozen stiff: elbows in, knees together, teeth chattering |
-| `pour_bucket` | once, holds the last pose |  |
-| `point_far` | once, holds the last pose |  |
-| `tread_water` | loop |  |
-| `tread_point` | loop |  |
-| `dive` | once, holds the last pose |  |
-| `presenter` | once, holds the last pose |  |
-| `stand_up` | once, holds the last pose |  |
-| `sit_down` | once, holds the last pose |  |
-| `pick_up` | once, holds the last pose | sitting: the rod forward over the water |
-| `sit_fish` | loop |  |
-| `cast_sit` | once, holds the last pose | a side-arm cast: the rod sweeps |
-| `reel_sit` | loop |  |
-| `hook_sit` | once, holds the last pose | a tiny dip first |
-| `lean_back_sit` | once, holds the last pose | backs away from something |
-| `land_catch_sit` | once, holds the last pose |  |
-| `show_sit` | once, holds the last pose | a fish shown in the left hand, the rod kept in the right |
-| `show_cod_l` | once, holds the last pose | reaches for the fish |
-| `throw_back_sit` | once, holds the last pose | wind-up, the fish low |
-| `toss_side_sit` | once, holds the last pose | standing: the rod forward and up, the hand at the hip |
-| `fight_rod` | loop | one hand on the rod, the other out for balance |
-| `yank` | once, holds the last pose | Dédé: the betting ticket low in front, the potion at the waist                    # Flypi: the rod in the right hand, the lava bucket in the left |
-| `talk_sit` | loop |  |
-| `listen_l` | loop | turned to his left, nods now and then |
-| `listen_r` | loop |  |
-| `zen_sit` | once, holds the last pose | "Ah... la pêche. Le calme. |
-| `blase_sit` | loop |  |
-| `lean_in_sit` | once, holds the last pose | "Attends, ça mord !": leans to the line |
-| `point_sit` | once, holds the last pose | "Une seule ? Relance...": |
-| `deflate_sit` | once, holds the last pose | "... Une vieille botte.": |
-| `scandal_sit` | once, holds the last pose | "Une selle ?!": shocked, |
-| `philo_sit` | once, holds the last pose | "Bah, quelqu'un |
-| `bravo_sit` | once, holds the last pose | a lazy "bravo": raises |
-| `lookout` | once, holds the last pose | a hand |
-| `present_items` | once, holds the last pose |  |
-| `look_around_hold` | loop |  |
-| `pc_play` | loop | keyboard and mouse, never stops |
-| `pc_win` | once, holds the last pose |  |
-| `sit_edge` | loop | sitting on an edge, hands on the knees |
-| `land_hard` | once, holds the last pose | a crash landing on the feet, knees bent |
-| `pour_ground_l` | once, holds the last pose | lifts the bucket |
-| `all_fours` | loop |  |
-| `crawl` | loop |  |
-| `yip` | once, holds the last pose | head thrown back: a fox call |
-| `cough_sit` | once, holds the last pose |  |
-| `drunk_sit` | loop |  |
-| `toast_sit` | once, holds the last pose |  |
-| `pour_stand` | once, holds the last pose |  |
-| `despair` | once, holds the last pose |  |
-| `recoil_slow` | once, holds the last pose |  |
-| `flop` | loop |  |
-| `head_bang_lying` | loop |  |
-| `stare_lying` | once, holds the last pose | the face turned straight up, at a camera above |
-| `fly_flop` | once, holds the last pose |  |
-| `flail_air` | once, holds the last pose | seated: the bottle in front of the belly |
-| `shout_cupped` | loop | hands round the mouth, a market cry |
-| `rant_point` | loop | jabs a finger at them while he yells |
-| `rant_arms` | loop | arms flung wide, outraged |
-| `carpet_throw` | once, holds the last pose | wound up, the roll above his head |
-| `set_down` | once, holds the last pose | crouches, puts it down, up again |
-| `feet_rub` | loop | looks down, rubs one sole then the other on the carpet |
-| `bar_lean` | loop | both forearms on the counter, at ease |
-| `nervous_fidget` | loop | twists his fingers, eyes down, shoulders up |
-| `hand_on_heart` | once, holds the last pose | right hand on the chest, moved |
-| `light_from_bucket` | once, holds the last pose | bends over the lava, cigarette to the lips, then the first drag |
-| `pat_shoulder` | loop | pats the shoulder of the one on his right |
-| `welcome_wide` | once, holds the last pose | arms wide open: come in! |
-| `proud_shout` | loop |  |
-| `wipe_tear` | once, holds the last pose | wipes an eye with the back of his hand |
-| `unroll_on_counter` | once, holds the last pose | pushes the roll along the counter |
-| `head_down_sad` | loop | disappointed: head down, shoulders dropped |
-| `matrix_dodge` | once, holds the last pose | a dip before the lean |
-| `flying_kick` | once, holds the last pose | crouch to jump |
-| `uppercut` | once, holds the last pose | low, the fist by the hip |
-| `roundhouse_kick` | once, holds the last pose |  |
-| `power_up` | loop | fists by the hips, charging, shaking |
-| `power_release` | once, holds the last pose | arms flung wide, head back: the aura bursts |
-| `lava_throw` | once, holds the last pose |  |
-| `knuckle_crack` | once, holds the last pose | hands laced in front, he cracks his knuckles |
-| `western_hover` | loop | the hand hovering by the hip, gunslinger |
-| `carpet_surf` | loop | sideways on the rug, arms out for balance |
-| `punch_hold` | once, holds the last pose | the full punch frozen at the clash |
-| `fall_back_ko` | once, holds the last pose | knocked out onto his back (lower the actor 0.8 once he lies) |
-| `ko_lying` | loop | lying on his back, knocked out, a twitch |
-| `fly_hover` | loop | floating in the air, one knee up, guard |
-| `fly_dash` | once, holds the last pose | flat out, one fist ahead: flying at the other one |
-| `punch_flurry` | loop | a rain of punches |
-| `beam_charge` | loop | hands cupped at the hip, the energy gathering |
-| `beam_fire` | once, holds the last pose | both palms thrust ahead: the beam |
-| `hands_on_hips` | once, holds the last pose | proud, fists on the hips |
-| `scratch_head` | loop | puzzled |
-| `phone_call` | loop | a phone to the right ear, the free hand talks |
-| `check_phone` | loop | head down on a phone |
-| `thumbs_up` | once, holds the last pose |  |
-| `bow` | once, holds the last pose | a deep bow, hand on the belly |
-| `jump_joy` | loop |  |
-| `yawn_stretch` | once, holds the last pose |  |
-| `sneeze` | once, holds the last pose | aaah... TCHOUM |
-| `out_of_breath` | once, holds the last pose | hands on the knees, panting |
-| `kneel_one` | once, holds the last pose | down on one knee (ty in pixels) |
-| `victory_pump` | loop | YES! fist pumped up and down |
-| `box_guard` | loop | a boxer bouncing behind his guard |
-| `push_hard` | once, holds the last pose | both palms against something heavy |
-| `hug` | once, holds the last pose |  |
-| `binoculars` | once, holds the last pose |  |
-| `angry_stomp` | loop | stamping one foot then the other |
-| `dab` | once, holds the last pose |  |
-| `disco_point` | loop | one finger to the ceiling, then to the floor |
-| `drink_stand` | loop | a cup or a bottle in the right hand |
-| `hold_head_bucket` | once, holds the last pose | both hands hold a bucket stuck on his head, the head still |
-| `ki_block` | once, holds the last pose | forearms crossed in an X before the face |
-| `sky_tumble` | loop | falling out of the sky, tumbling |
+| Id | Plays | Ticks | Seconds | Use |
+|---|---|---|---|---|
+| `af_all_fours` | loop | 40 | 2.0 | Move |
+| `af_angry_stomp` | loop | 12 | 0.6 | Fight and power |
+| `af_arms_crossed` | holds the last pose | 40 | 2.0 | Stand and wait |
+| `af_asleep` | loop | 48 | 2.4 | Hit, fall and knocked out |
+| `af_back_off` | loop | 16 | 0.8 | Move |
+| `af_bar_lean` | loop | 60 | 3.0 | Stand and wait |
+| `af_beam_charge` | loop | 12 | 0.6 | Fight and power |
+| `af_beam_fire` | holds the last pose | 40 | 2.0 | Fight and power |
+| `af_biceps` | holds the last pose | 44 | 2.2 | Party and poses |
+| `af_binoculars` | holds the last pose | 40 | 2.0 | Listen and look |
+| `af_blase_sit` | loop | 60 | 3.0 | Sit and stand up |
+| `af_bored` | loop | 44 | 2.2 | Stand and wait |
+| `af_bow` | holds the last pose | 40 | 2.0 | Greet and be friendly |
+| `af_box_guard` | loop | 12 | 0.6 | Fight and power |
+| `af_bravo_sit` | holds the last pose | 40 | 2.0 | Sit and stand up |
+| `af_camp_sit` | loop | 75 | 3.8 | Sit and stand up |
+| `af_carpet_surf` | loop | 24 | 1.2 | Move |
+| `af_carpet_throw` | holds the last pose | 28 | 1.4 | Work and props |
+| `af_cast_sit` | holds the last pose | 20 | 1.0 | Fishing |
+| `af_caught` | holds the last pose | 60 | 3.0 | React |
+| `af_check_phone` | loop | 48 | 2.4 | Work and props |
+| `af_cheer` | loop | 12 | 0.6 | Party and poses |
+| `af_cheer_rod` | loop | 12 | 0.6 | Fishing |
+| `af_clap` | loop | 8 | 0.4 | Greet and be friendly |
+| `af_cough_sit` | holds the last pose | 30 | 1.5 | Sit and stand up |
+| `af_count` | loop | 20 | 1.0 | Talk and present |
+| `af_crawl` | loop | 12 | 0.6 | Move |
+| `af_cream` | loop | 24 | 1.2 | Work and props |
+| `af_dab` | holds the last pose | 40 | 2.0 | Party and poses |
+| `af_deflate_sit` | holds the last pose | 40 | 2.0 | Sit and stand up |
+| `af_despair` | holds the last pose | 40 | 2.0 | React |
+| `af_disco_point` | loop | 16 | 0.8 | Greet and be friendly |
+| `af_dive` | holds the last pose | 40 | 2.0 | Hit, fall and knocked out |
+| `af_divine` | loop | 60 | 3.0 | React |
+| `af_drink_stand` | loop | 40 | 2.0 | Party and poses |
+| `af_drunk_sit` | loop | 44 | 2.2 | Sit and stand up |
+| `af_eat` | loop | 38 | 1.9 | Work and props |
+| `af_eureka` | holds the last pose | 40 | 2.0 | React |
+| `af_evil` | loop | 20 | 1.0 | React |
+| `af_facepalm` | holds the last pose | 44 | 2.2 | React |
+| `af_facepalm_l` | holds the last pose | 44 | 2.2 | React |
+| `af_facepalm_rod` | holds the last pose | 44 | 2.2 | React |
+| `af_fall_back_ko` | holds the last pose | 40 | 2.0 | Hit, fall and knocked out |
+| `af_feet_rub` | loop | 20 | 1.0 | Work and props |
+| `af_fight_rod` | loop | 8 | 0.4 | Fishing |
+| `af_finger_guns` | loop | 20 | 1.0 | Greet and be friendly |
+| `af_fist_shake` | loop | 16 | 0.8 | Fight and power |
+| `af_flail` | loop | 8 | 0.4 | Fight and power |
+| `af_flail_air` | holds the last pose | 40 | 2.0 | Fight and power |
+| `af_flap` | loop | 9 | 0.5 | Other |
+| `af_flop` | loop | 10 | 0.5 | Hit, fall and knocked out |
+| `af_fly_dash` | holds the last pose | 40 | 2.0 | Fight and power |
+| `af_fly_flop` | holds the last pose | 40 | 2.0 | Hit, fall and knocked out |
+| `af_fly_hover` | loop | 30 | 1.5 | Fight and power |
+| `af_flying_kick` | holds the last pose | 30 | 1.5 | Fight and power |
+| `af_freeze_run` | holds the last pose | 50 | 2.5 | Move |
+| `af_freeze_step` | holds the last pose | 40 | 2.0 | Move |
+| `af_hair` | holds the last pose | 64 | 3.2 | Work and props |
+| `af_hammer_idle` | loop | 50 | 2.5 | Stand and wait |
+| `af_hand_on_heart` | holds the last pose | 80 | 4.0 | Greet and be friendly |
+| `af_hands_on_hips` | holds the last pose | 40 | 2.0 | Stand and wait |
+| `af_head_bang_lying` | loop | 12 | 0.6 | Hit, fall and knocked out |
+| `af_head_down_sad` | loop | 80 | 4.0 | React |
+| `af_hold_head_bucket` | holds the last pose | 40 | 2.0 | Work and props |
+| `af_hook_sit` | holds the last pose | 40 | 2.0 | Fishing |
+| `af_hug` | holds the last pose | 40 | 2.0 | Greet and be friendly |
+| `af_hunched` | loop | 32 | 1.6 | Stand and wait |
+| `af_idle` | loop | 60 | 3.0 | Stand and wait |
+| `af_idle_bounce` | loop | 32 | 1.6 | Stand and wait |
+| `af_idle_hold` | loop | 60 | 3.0 | Stand and wait |
+| `af_idle_rod` | loop | 60 | 3.0 | Stand and wait |
+| `af_innocent` | loop | 24 | 1.2 | Stand and wait |
+| `af_jump_joy` | loop | 14 | 0.7 | Party and poses |
+| `af_ki_block` | holds the last pose | 40 | 2.0 | Fight and power |
+| `af_kneel_one` | holds the last pose | 40 | 2.0 | Work and props |
+| `af_knuckle_crack` | holds the last pose | 24 | 1.2 | Fight and power |
+| `af_ko_lying` | loop | 60 | 3.0 | Hit, fall and knocked out |
+| `af_land_catch_sit` | holds the last pose | 40 | 2.0 | Fishing |
+| `af_land_hard` | holds the last pose | 16 | 0.8 | Hit, fall and knocked out |
+| `af_laugh` | loop | 16 | 0.8 | React |
+| `af_lava_throw` | holds the last pose | 28 | 1.4 | Work and props |
+| `af_lean_back_sit` | holds the last pose | 40 | 2.0 | Sit and stand up |
+| `af_lean_in_sit` | holds the last pose | 40 | 2.0 | Sit and stand up |
+| `af_light_from_bucket` | holds the last pose | 70 | 3.5 | Work and props |
+| `af_listen` | loop | 40 | 2.0 | Listen and look |
+| `af_listen_l` | loop | 80 | 4.0 | Listen and look |
+| `af_listen_r` | loop | 80 | 4.0 | Listen and look |
+| `af_look_around_hold` | loop | 48 | 2.4 | Listen and look |
+| `af_look_down` | holds the last pose | 60 | 3.0 | Listen and look |
+| `af_lookout` | holds the last pose | 80 | 4.0 | Listen and look |
+| `af_lounge` | loop | 60 | 3.0 | Stand and wait |
+| `af_march` | loop | 24 | 1.2 | Move |
+| `af_matrix_dodge` | holds the last pose | 74 | 3.7 | Fight and power |
+| `af_mic` | loop | 50 | 2.5 | Talk and present |
+| `af_nervous_fidget` | loop | 12 | 0.6 | Stand and wait |
+| `af_no_breath` | holds the last pose | 34 | 1.7 | React |
+| `af_nope` | loop | 20 | 1.0 | React |
+| `af_offer` | holds the last pose | 54 | 2.7 | Greet and be friendly |
+| `af_out_of_breath` | holds the last pose | 40 | 2.0 | React |
+| `af_pat_shoulder` | loop | 16 | 0.8 | Greet and be friendly |
+| `af_pat_shoulder_l` | loop | 16 | 0.8 | Greet and be friendly |
+| `af_pc_play` | loop | 16 | 0.8 | Work and props |
+| `af_pc_win` | holds the last pose | 40 | 2.0 | Work and props |
+| `af_peek` | loop | 60 | 3.0 | Listen and look |
+| `af_perch` | loop | 48 | 2.4 | Other |
+| `af_pet` | loop | 18 | 0.9 | Greet and be friendly |
+| `af_philo_sit` | holds the last pose | 50 | 2.5 | Sit and stand up |
+| `af_philo_sit_bucket` | holds the last pose | 50 | 2.5 | Sit and stand up |
+| `af_phone_call` | loop | 40 | 2.0 | Work and props |
+| `af_pick_up` | holds the last pose | 17 | 0.8 | Fishing |
+| `af_point_far` | holds the last pose | 40 | 2.0 | Greet and be friendly |
+| `af_point_sit` | holds the last pose | 64 | 3.2 | Sit and stand up |
+| `af_point_sit_bucket` | holds the last pose | 64 | 3.2 | Sit and stand up |
+| `af_pose_hero` | holds the last pose | 40 | 2.0 | Party and poses |
+| `af_pose_lean` | holds the last pose | 40 | 2.0 | Party and poses |
+| `af_pose_peace` | holds the last pose | 40 | 2.0 | Party and poses |
+| `af_pose_up` | holds the last pose | 40 | 2.0 | Party and poses |
+| `af_pour_bucket` | holds the last pose | 40 | 2.0 | Work and props |
+| `af_pour_ground_l` | holds the last pose | 40 | 2.0 | Work and props |
+| `af_pour_stand` | holds the last pose | 30 | 1.5 | Work and props |
+| `af_power_release` | holds the last pose | 30 | 1.5 | Fight and power |
+| `af_power_up` | loop | 8 | 0.4 | Fight and power |
+| `af_present_items` | holds the last pose | 60 | 3.0 | Talk and present |
+| `af_present_left` | holds the last pose | 40 | 2.0 | Talk and present |
+| `af_presenter` | holds the last pose | 40 | 2.0 | Talk and present |
+| `af_propose` | holds the last pose | 54 | 2.7 | Greet and be friendly |
+| `af_proud_shout` | loop | 14 | 0.7 | Talk and present |
+| `af_punch_flurry` | loop | 6 | 0.3 | Fight and power |
+| `af_punch_hold` | holds the last pose | 40 | 2.0 | Fight and power |
+| `af_push_hard` | holds the last pose | 40 | 2.0 | Fight and power |
+| `af_rant_arms` | loop | 16 | 0.8 | Talk and present |
+| `af_rant_point` | loop | 10 | 0.5 | Talk and present |
+| `af_recoil_slow` | holds the last pose | 40 | 2.0 | React |
+| `af_reel_sit` | loop | 8 | 0.4 | Fishing |
+| `af_roundhouse_kick` | holds the last pose | 22 | 1.1 | Fight and power |
+| `af_run` | loop | 12 | 0.6 | Move |
+| `af_run_back` | loop | 14 | 0.7 | Move |
+| `af_run_love` | loop | 14 | 0.7 | Move |
+| `af_run_panic` | loop | 10 | 0.5 | Move |
+| `af_run_sword` | loop | 12 | 0.6 | Move |
+| `af_salute` | holds the last pose | 40 | 2.0 | Greet and be friendly |
+| `af_scandal_sit` | holds the last pose | 56 | 2.8 | Sit and stand up |
+| `af_scratch_head` | loop | 16 | 0.8 | Stand and wait |
+| `af_serve` | loop | 24 | 1.2 | Work and props |
+| `af_set_down` | holds the last pose | 26 | 1.3 | Work and props |
+| `af_shiver` | loop | 6 | 0.3 | React |
+| `af_shock` | holds the last pose | 40 | 2.0 | React |
+| `af_shock_bucket` | holds the last pose | 40 | 2.0 | React |
+| `af_shock_rod` | holds the last pose | 40 | 2.0 | React |
+| `af_shout_cupped` | loop | 24 | 1.2 | Talk and present |
+| `af_show_cod_l` | holds the last pose | 40 | 2.0 | Fishing |
+| `af_show_sit` | holds the last pose | 40 | 2.0 | Fishing |
+| `af_shrug` | holds the last pose | 28 | 1.4 | React |
+| `af_shrug_bucket` | holds the last pose | 28 | 1.4 | React |
+| `af_shrug_rod` | holds the last pose | 28 | 1.4 | React |
+| `af_shy` | loop | 20 | 1.0 | React |
+| `af_sip` | loop | 32 | 1.6 | Party and poses |
+| `af_sit_down` | holds the last pose | 17 | 0.8 | Sit and stand up |
+| `af_sit_edge` | loop | 80 | 4.0 | Sit and stand up |
+| `af_sit_fish` | loop | 60 | 3.0 | Sit and stand up |
+| `af_sit_up_shock` | holds the last pose | 24 | 1.2 | React |
+| `af_sky_tumble` | loop | 12 | 0.6 | Hit, fall and knocked out |
+| `af_slash` | holds the last pose | 26 | 1.3 | Fight and power |
+| `af_slow_look` | holds the last pose | 130 | 6.5 | Listen and look |
+| `af_smash` | holds the last pose | 36 | 1.8 | Fight and power |
+| `af_smitten` | loop | 32 | 1.6 | React |
+| `af_sneeze` | holds the last pose | 30 | 1.5 | React |
+| `af_soaked` | loop | 15 | 0.8 | React |
+| `af_sommelier` | loop | 62 | 3.1 | Party and poses |
+| `af_splatted` | holds the last pose | 70 | 3.5 | Hit, fall and knocked out |
+| `af_stand_up` | holds the last pose | 18 | 0.9 | Sit and stand up |
+| `af_stand_up_bucket` | holds the last pose | 18 | 0.9 | Sit and stand up |
+| `af_stand_up_rod` | holds the last pose | 18 | 0.9 | Sit and stand up |
+| `af_stare_lying` | holds the last pose | 40 | 2.0 | Hit, fall and knocked out |
+| `af_statue` | holds the last pose | 20 | 1.0 | Stand and wait |
+| `af_strain` | holds the last pose | 44 | 2.2 | Other |
+| `af_stroll` | loop | 28 | 1.4 | Move |
+| `af_strut` | loop | 16 | 0.8 | Stand and wait |
+| `af_swagger` | loop | 28 | 1.4 | Stand and wait |
+| `af_talk_a` | loop | 50 | 2.5 | Talk and present |
+| `af_talk_a_bucket` | loop | 50 | 2.5 | Talk and present |
+| `af_talk_a_rod` | loop | 50 | 2.5 | Talk and present |
+| `af_talk_b` | loop | 46 | 2.3 | Talk and present |
+| `af_talk_hold` | loop | 50 | 2.5 | Talk and present |
+| `af_talk_l` | loop | 50 | 2.5 | Talk and present |
+| `af_talk_sit` | loop | 48 | 2.4 | Sit and stand up |
+| `af_talk_sit_bucket` | loop | 48 | 2.4 | Sit and stand up |
+| `af_talk_ticket` | loop | 50 | 2.5 | Talk and present |
+| `af_tell_a` | loop | 60 | 3.0 | Talk and present |
+| `af_tell_a_bucket` | loop | 60 | 3.0 | Talk and present |
+| `af_tell_a_rod` | loop | 60 | 3.0 | Talk and present |
+| `af_tell_old` | loop | 30 | 1.5 | Talk and present |
+| `af_throw_back_sit` | holds the last pose | 22 | 1.1 | Fishing |
+| `af_thumbs_up` | holds the last pose | 40 | 2.0 | Greet and be friendly |
+| `af_tiptoe` | loop | 36 | 1.8 | Move |
+| `af_tiptoe_item` | loop | 36 | 1.8 | Move |
+| `af_toast_sit` | holds the last pose | 30 | 1.5 | Sit and stand up |
+| `af_topple` | holds the last pose | 40 | 2.0 | Hit, fall and knocked out |
+| `af_toss_side_sit` | holds the last pose | 32 | 1.6 | Fishing |
+| `af_tread_point` | loop | 20 | 1.0 | Move |
+| `af_tread_water` | loop | 20 | 1.0 | Move |
+| `af_type` | loop | 12 | 0.6 | Work and props |
+| `af_type_tired` | loop | 40 | 2.0 | Work and props |
+| `af_unroll_on_counter` | holds the last pose | 24 | 1.2 | Work and props |
+| `af_uppercut` | holds the last pose | 26 | 1.3 | Fight and power |
+| `af_vampire` | holds the last pose | 50 | 2.5 | React |
+| `af_victory_pump` | loop | 10 | 0.5 | Party and poses |
+| `af_vr` | loop | 30 | 1.5 | Work and props |
+| `af_walk` | loop | 20 | 1.0 | Move |
+| `af_walk_back` | loop | 24 | 1.2 | Move |
+| `af_wave_big` | loop | 12 | 0.6 | Greet and be friendly |
+| `af_welcome_wide` | holds the last pose | 40 | 2.0 | Greet and be friendly |
+| `af_western_hover` | loop | 40 | 2.0 | Fight and power |
+| `af_whistle` | holds the last pose | 24 | 1.2 | Talk and present |
+| `af_wipe_tear` | holds the last pose | 30 | 1.5 | React |
+| `af_worship` | loop | 40 | 2.0 | React |
+| `af_write` | loop | 22 | 1.1 | Work and props |
+| `af_yank` | holds the last pose | 40 | 2.0 | Work and props |
+| `af_yawn_stretch` | holds the last pose | 40 | 2.0 | React |
+| `af_yip` | holds the last pose | 24 | 1.2 | React |
+| `af_zen_sit` | holds the last pose | 140 | 7.0 | Sit and stand up |
+| `af_zen_sit_bucket` | holds the last pose | 140 | 7.0 | Sit and stand up |
