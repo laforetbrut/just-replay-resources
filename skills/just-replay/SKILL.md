@@ -1,6 +1,6 @@
 ---
 name: just-replay
-description: Drive Just Replay, the Minecraft replay mod, through its built-in MCP server to make videos and pictures from a recorded replay - open a replay, plan shots and cameras, place, pose and animate actors, add lights, text, effects, music and subtitles, make transparent photos, play the character to shoot a new scene, export in the right format for where it will be seen (YouTube, TikTok, Discord, the person's own screen) and check the result. Also helps set the mod up - connect the assistant (Claude Code, Claude Desktop, Codex, any MCP client), FFmpeg, which settings to use, and common problems (no MCP badge, black video, slow export, missing chunks). Use it whenever someone asks for a Minecraft cinematic, a replay edit, a trailer, a thumbnail or a still made with Just Replay, says "help me configure Just Replay" or asks about its settings, mentions the justreplay MCP server or its tools, or has a problem with Just Replay.
+description: Drive Just Replay, the Minecraft replay mod, through its built-in MCP server to make videos and pictures from a recorded replay - open a replay, plan shots and cameras, place, pose and animate actors, add lights, text, effects, music and subtitles, make transparent photos, pose actors with ready emotes, play the character to shoot a new scene, export in the right format for where it will be seen (YouTube, TikTok, Discord, the person's own screen) and check the result. Also helps set the mod up - connect the assistant (Claude Code, Claude Desktop, Codex, any MCP client), FFmpeg, which settings to use, and common problems (no MCP badge, black video, slow export, missing chunks). Use it whenever someone asks for a Minecraft cinematic, a replay edit, a trailer, a thumbnail or a still made with Just Replay, says "help me configure Just Replay" or asks about its settings, mentions the justreplay MCP server or its tools, or has a problem with Just Replay.
 ---
 
 # Just Replay through MCP
@@ -9,14 +9,24 @@ Just Replay records Minecraft and replays it in an editor (cameras, actors, effe
 a local MCP server, so you can see the replay (frames as pictures, entities, blocks) and drive the editor with tools.
 Every change goes through the same code as the editor: it is saved at once and undoable (`undo`, Ctrl+Z).
 
+This skill is written for Just Replay **1.4.6** (`get_state` gives the version of the mod that answers). With an older
+mod some tools below are missing; with a newer one, `tools.md` may lag: trust what `tools/list`
+returns.
+
 Files of this skill:
 
 - `references/connect.md`: switching the server on, the token, client configuration (Claude Code, Claude Desktop,
   Codex, others), the scene job that keeps a replay open, troubleshooting. Read it when the tools are not there yet.
 - `references/tools.md`: every tool with its arguments, generated from the mod's code. It is long: search it for
   ``### `tool_name` `` instead of reading it whole. Trust it over this page when they differ.
-- `references/recipes.md`: worked scenes (orbit with a title, dialogue two-shot, trailer to music, transparent
-  thumbnail, scripted scene, filming a new scene with the player) and the video format for each place it is seen.
+- `references/examples.md`: six complete films from the simplest to the richest (a shot around the player with a
+  title, a dialogue in shot and reverse shot with voices and subtitles, a fight with slow motion and bullet time, a
+  posed photo, a music clip, a vertical thumbnail), each with its calls in order, its checks and the result to expect.
+  Start from the closest one.
+- `references/emotes.md`: the 222 ready emotes of `emotes/` (`af_*.json`): how to put them in the game and play them on
+  an actor, and which one to use to talk, listen, react, sit, fight, fall or celebrate.
+- `references/recipes.md`: shorter recipes (trailer to music, particle text and light, a camera that follows a mob,
+  lights by hand, retiming, filming a new scene with the player) and the video format for each place it is seen.
 - `references/setup.md`: first use, the questions to ask, settings profiles, where to change them, common problems
   and the safety rules. `references/settings.md`: every setting, generated from the mod's code.
 
@@ -247,6 +257,67 @@ runs, the screen shown and the game version.
   that stay where they are, `add` with `position` and `aimPoint`, `update`, `remove`, and `copy_to_scene` puts them
   into the film as projected lights (they are saved in the preset). Without photo tools, a transparent still is a one
   frame `start_export` with `format: "png"` and `transparent: true`.
+
+## Quality rules
+
+A film that looks clean is made of checks, not of luck. Follow these every time.
+
+1. **No camera in a block or in an actor.** `check_camera_path {"camera": "project"}` for the path (it must come back
+   `clear`), `check_film` for the rest (`camera_in_block`, `camera_in_entity`). A fixed camera: `get_block` at its
+   eye and one block above and below shows air. Close shots stand at least a block and a half from the face. Move the
+   camera, not the actors, to fix it.
+2. **Durations that fit their blank.** A line (subtitle or voice) ends before the next one and before the cut that
+   follows it, about 5 ticks earlier. A subtitle lasts at least 30 ticks and about one second for every 15
+   characters. A title with `fadeIn` and `fadeOut` shows its full text for at least a second. A shot lasts at least
+   20 ticks unless it is a beat cut. An emote's `duration` is the length of the speech or gesture it goes with;
+   chain the next action at the tick where it ends. Read the real length from the answer of the tool that made the clip
+   (`generate_media`, `detect_beats`, `list_emotes`), do not assume it.
+3. **Safe defaults.** 16:9, `FULL_HD_1080`, 30 fps (60 for a music clip or fast action, and only if the computer
+   keeps up: `get_screen`), no motion blur unless asked (`0.3` to `0.5` when it is), one grade at most, fades of 8 to
+   12 ticks at both ends, titles in the lower or upper fifth and never closer than 5 % to an edge, subtitles with
+   `burnIn` and `safeArea`, sound brought to -14 LUFS for video sites. Draft at `HD_720` first on anything over 10
+   seconds. Ask before changing a setting of the person's.
+4. **Actors stand on something.** Leave `y` out so the feet go on the ground, a seat comes from `seat_actor`, a walk
+   from `walk_actor`; two actors never share one skin (`same_skin`) or one spot (`overlap`). Props are `mainHand`
+   and `offHand`. Hold emotes keep their last pose until their action ends: end them on purpose.
+5. **Verify before you export.** `scene_state` after building, `check_film` over the whole edit, `contact_sheet` for the
+   order and the framing of every shot, `render_frames` at the start, middle and end of a shot, `render_preview`
+   for the motion and the cuts. A defect found in the preview costs seconds; found in the export it costs the render.
+   Do not export while a check reports something you have not understood.
+6. **Place the sound last.** Cuts and speed keys first, then the clips and the mix: a line placed before a retime
+   drifts. After the export, `get_sequence` or `get_export` must say `done` and not `soundMissing`.
+7. **Keep the session light.** Each look at another tick (`render_frame`, `get_entity` at a `tick`, `scene_state`,
+   `ground_height`) jumps there and comes back, which rebuilds the world from a checkpoint. Ask for all the ticks of
+   a check in one `render_frames`, keep to a few passes per shot, and do not look at the same tick again after a change
+   that cannot have moved it. On a long session watch `get_screen` (`javaFreeMemoryMB`): when it gets low, or after
+   dozens of seeks back, `close_replay` and `open_replay` again (the edit is saved at once) to free the world.
+8. **Restart before the big export.** After many rebuilds (a long session, hundreds of check frames, repeated reloads
+   of a replay with shaders or many mods) the game holds on to memory and shader state. Before a long or final export
+   ask the person to restart the game and reopen the replay: `get_state` first, then the checks again, then
+   `start_export`. Never restart it yourself, and never while an export runs.
+9. **One change at a time you can undo.** `batch` for a set of related edits, `undo {"steps": n}` for a wrong one. Keep
+   the person's own cameras, markers and actors: add yours, named clearly.
+
+## Known limits
+
+- **Picture sizes.** `render_frame` and `render_frames` draw 640 pixels wide by default and at most 1280 a side and
+  1280x720 in all: a bigger size is scaled down, so ask for the ratio you export (`405x720` for 9:16, `720x720` for
+  1:1). At most 16 frames and 8 MB a call; the rest comes in pages. `contact_sheet` cells are 120 to 320 pixels wide.
+  `render_export_frame` gives the real export size, and photos go up to 16384 a side.
+- **Soft check frames.** A frame wears the effects of the camera live at that tick (blur, depth of field, grade,
+  vignette), so a check frame can look soft because of an effect. `effects: "none"` draws it clean, and a camera's id
+  or name tries another look.
+- **Particles.** They spawn only while the replay plays or exports: a paused `render_frame` shows none (a sharp
+  `PARTICLE_TEXT` is the exception), so judge them on a preview. A close particle can fill the screen: set
+  `max_screen` (percent of the frame height, 0 means no limit) to 4 to 8 on a burst the camera will be near. With the
+  `BEAM` shape a `velocity` of 0 leaves the particles standing along the line; give a positive `velocity` to make
+  them run toward the far end.
+- **Speed.** Speed keys go from 0.1 to 8: 0 does not exist. For a stopped picture use a freeze
+  (`edit_speed add_freeze`, bullet time with `orbit` and `push`).
+- **Lights.** At most 16 are drawn at once, the nearest and brightest ones.
+- **Emotes.** The legs of an emote do not follow a path (play it standing or accept sliding), lying poses turn the body
+  at its feet, and the arms of some emotes cross the head: `references/emotes.md`, known problem.
+- **Same name, same thing.** Argument names are camelCase; old snake_case names work but are deprecated.
 
 ## Limits and safeguards
 

@@ -4,82 +4,24 @@ Each step is one tool call, arguments as JSON. Numbers are examples: take positi
 (`get_entity`, `get_entity_track`, `ground_height`) and ticks from its length (`get_state`). Check every argument
 name against `tools.md` when in doubt. Times are ticks (20 a second).
 
-## 1. Orbit around a character with a title, exported 5 seconds
+## 1. Orbit around a character with a title
 
-Goal: the camera turns around the player for 5 s (100 ticks) while a title shows, one MP4.
-
-1. `get_state {}`: a replay is open? Else `list_replays {}` and `open_replay {"replay": "<id>"}`.
-2. Pick the start tick `T` (a marker: `list_markers {}`; else a moment where the player stands still enough:
-   `get_entity_track {"id": "recorder", "from": T, "to": T+100}` shows how far it moves). If it moves more than a
-   block or two, the fixed orbit of step 4 loses it: use a FOLLOW camera with `followMode: "ORBIT"` instead
-   (SKILL.md, step 4) and skip to step 5.
-3. `get_entity {"id": "recorder", "tick": T}` gives the feet, say `{"x": 10.5, "y": 64, "z": -3.2}`.
-4. `seek {"tick": T}`, then `camera_preset {"preset": "ORBIT", "subject": [10.5, 65.5, -3.2], "tick": T,
-   "duration": 100, "degrees": 180, "radius": 6, "height": 1.5}`. The subject is the eyes (feet + 1.5).
-   The answer names the new camera; it is selected, so the export follows it.
-5. `check_camera_path {"camera": "project", "from": T, "to": T+100}`: `clear: true` is what you want. Through
-   blocks? Call `undo {}` and try a bigger `radius`, a higher `height` or fewer `degrees`.
-6. `render_frames {"ticks": [T, T+50, T+99]}` and look: subject in frame on each one?
-7. `edit_overlay {"action": "add", "type": "TEXT", "anchor": "SCREEN", "text": "THE BASE", "screenY": 0.25,
-   "screenSize": 0.08, "start": T+10, "end": T+90, "fadeIn": 10, "fadeOut": 10, "inAnim": "FADE"}`.
-   `render_frame {"tick": T+40}` shows it.
-8. `start_export {"from": T, "to": T+100, "name": "base_orbit", "resolution": "HD_720", "fps": 30}`, then
-   `get_export {"wait": true}` until `done` is true. The file is in the `justreplay/exports/` folder of
-   the game directory (`list_exports {}` lists it). The video follows replay time: 100 ticks make 5 s at any fps.
+See example 1 of `examples.md`.
 
 ## 2. Two-shot dialogue between two actors
 
-1. Two actors facing each other (yaw: 0 looks south, so the one in the north looks south), standing on the
-   ground (no `y`), with their gestures, in one batch that answers with the scene's state:
-   `batch {"calls": [
-     {"tool": "edit_actor", "arguments": {"action": "add", "type": "player", "name": "Alex", "x": 20, "z": 3, "yaw": 0}},
-     {"tool": "edit_actor", "arguments": {"action": "add", "type": "player", "name": "Steve", "x": 20, "z": 7, "yaw": 180}},
-     {"tool": "edit_actor_action", "arguments": {"action": "add", "actor": "Alex", "tick": 40, "type": "WAVE", "duration": 30}},
-     {"tool": "edit_actor_action", "arguments": {"action": "add", "actor": "Steve", "tick": 100, "type": "POINT", "duration": 20}}],
-    "state": true}`.
-   `state.actors` gives each one's `feet` and `keyIssues`; `state.problems` what a viewer would notice.
-2. Cameras: a wide shot from the side and two over-the-shoulder shots, as static cameras of `create_shots`:
-   `create_shots {"shots": [
-     {"name": "Wide", "from": 20, "to": 80, "camera": {"static": {"x": 26, "y": 71.6, "z": 5, "yaw": 90, "pitch": 5, "fov": 60}}},
-     {"name": "Over Steve", "from": 80, "to": 140, "transition": "dissolve", "transitionSeconds": 0.5,
-      "camera": {"static": {"x": 20.6, "y": 72, "z": 8.2, "yaw": 175, "pitch": 8, "fov": 50}}}]}`.
-3. Subtitles: `edit_subtitle {"action": "add", "text": "Over there!", "start": 100, "end": 140}`. A line spoken
-   by an actor: `edit_audio_clip {"action": "add", "file": "line.ogg", "start": 100, "entity": "actor:<id>"}` is heard
-   from the actor, on its side of the picture. The actor talks while its line plays (head with the voice, hands
-   gesturing; `edit_actor {"action": "update", "actor": "Alex", "talkMotion": false}` keeps it still), and the other
-   one can watch whoever speaks: `edit_actor_action {"action": "add", "actor": "Steve", "tick": 0, "type": "LOOK_AT",
-   "param": "speaker|head"}`. To bring someone in around a wall or a tree: `walk_actor {"actor": "Steve", "to": [24, 71,
-   9], "tick": 60, "facing": 90}` (refused with the reason when there is no way on foot).
-   `scene_state {"tick": 110}` tells whether both stand in the frame of the second shot (`onScreen`).
-4. `render_preview {}`, `get_sequence {}` until done, then `export_film {"name": "dialogue"}`.
+See example 2 of `examples.md` (shot and reverse shot, voices and subtitles).
 
 ## 3. Trailer cut to music
 
-1. `list_files {"kind": "audio"}` gives the music files (put by the person in `.minecraft/justreplay/audio/`).
-2. `edit_audio_clip {"action": "add", "file": "theme.ogg", "start": 0, "fadeOut": 40}`.
-3. `detect_beats {"clip": "<clip id from step 2>"}` gives `bpm`, `beats` and `downbeats` in replay ticks, and
-   stores the beat grid on the clip.
-4. Shots: several `camera_preset` moves (different presets and subjects), then `edit_cut {"action": "add",
-   "tick": <near a downbeat>, "camera": "<camera>", "snap": "bar", "transition": "CUT"}` for each change of camera.
-   `snap: "bar"` puts each cut on the nearest downbeat.
-5. Grade and fades: `set_effects {"fadeIn": 20, "fadeOut": 30}`; a title card at the end with `edit_overlay`
-   (`anchor: "SCREEN"`) or `create_shots` `titles` (`template: "title"`).
-6. Lower the recorded sound under the music: `set_audio_mix {"gameVolume": 0.3}`.
-7. `start_export {"name": "trailer", "resolution": "FULL_HD_1080", "fps": 60}` (no range: the cut track).
-   Several replays in one film: `start_sequence_export {"parts": [...], "music": "theme.ogg"}`, followed by
-   `get_sequence`.
+The beat-synced version is example 5 of `examples.md`. A trailer over several replays:
+`start_sequence_export {"parts": [...], "music": "theme.ogg"}`, followed by `get_sequence`. Lower the recorded sound
+under the music with `set_audio_mix {"gameVolume": 0.3}`, fade with `set_effects {"fadeIn": 20, "fadeOut": 30}`.
 
 ## 4. Transparent YouTube thumbnail
 
-With the photo tools (`get_photo`, `photo_setup`, `photo_render`):
-
-1. `get_photo {}` lists the scene and the subjects to choose from. Subjects are `actor:<id>` or the UUID of a
-   recorded entity (the recorder's UUID is in `list_players`); `recorder` is not accepted here.
-2. `photo_setup {"subjects": ["<uuid>"], "onlySubjects": true, "frame": true, "format": "THUMBNAIL",
-   "background": "TRANSPARENT", "lights": "THREE_POINT", "groundShadow": true, "output": "PNG"}`. Pose the
-   subject first if wanted (`list_parts`, `set_pose_key`, `apply_pose`).
-3. `photo_render {"name": "thumb"}`, then `get_photo {}` until it says the file is written. Look at it.
-4. `save_photo_preset {"name": "thumbnail look"}` keeps the setup for the next one.
+The posed photo of example 4 of `examples.md`, with `"background": "TRANSPARENT"` and `"format": "THUMBNAIL"`, and the
+recorder as `<uuid>` (from `list_players`) when the subject is the player who recorded.
 
 Without the photo tools: aim the camera (`set_camera`, `edit_camera_keyframe` at one tick), then
 `start_export {"from": T, "to": T+1, "format": "png", "transparent": true, "background": "SKY_AND_WORLD",
