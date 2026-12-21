@@ -4,7 +4,8 @@ Nine films and pictures, from the simplest to the richest, each one played in th
 checked in pictures. Each gives the goal, the calls in order with their arguments (JSON), the checks to run before the
 export and the result to expect. Numbers are examples: take positions from the replay (`get_entity`, `ground_height`),
 ticks from its length (`get_state`) and names from `list_files`, `list_emotes` and the answers of the tools. `T` is
-the first tick of the scene. Ticks are 20 a second. Ids: an actor is `actor:<id>`, the id comes in the answer of
+the first tick of the scene. Ticks are 20 a second. The coordinates are samples from one test replay: stand actors and cameras where `ground_height {"x": .., "z": ..,
+"radius": 0}` (whole numbers) and `list_entities` say there is open ground. Ids: an actor is `actor:<id>`, the id comes in the answer of
 `edit_actor` and in `scene_state`.
 
 | # | Film | Tools to learn |
@@ -124,7 +125,8 @@ just after the line; the subtitles stay on screen for their line and nothing els
 ## 3. An action scene: a fight, slow motion and bullet time
 
 **Goal:** about 14 seconds with the slow motion. A knight strikes, the raider dodges, the second blow lands, slow
-motion on the hit, a shockwave. Three cameras. 16:9, 60 fps.
+motion on the hit, a shockwave. Three cameras. 16:9, 60 fps. For a vertical version (TikTok) keep the action and move
+every camera back to 9 to 12 blocks with `fov` 60 to 65, see `directing.md`, "Vertical".
 
 Timeline from `T`: guard 0 to 56; first slash 58; dodge 56 to 100; uppercut 100; the hit lands at 108; slow motion
 92 to 140; a one second freeze at 106; end at 180.
@@ -288,7 +290,7 @@ dissolves, a lower third. 16:9, no music (add some as in example 5).
    `keyframes` (`y` is the eye); presets start from `start` (the feet) or six blocks south of the subject:
    `create_shots {"replace": true, "shots": [
      {"name": "Establishing", "from": 0, "to": 110, "camera": {"keyframes": [{"tick": 0, "x": -6, "y": -52, "z": -10, "yaw": -46, "pitch": 9, "fov": 60}, {"tick": 110, "x": 0, "y": -53, "z": -4, "yaw": -46, "pitch": 9, "fov": 60}]}},
-     {"name": "Tower", "from": 110, "to": 220, "transition": "dissolve", "transitionSeconds": 0.4, "camera": {"preset": "orbit", "subject": [29.5, -50, 11.5], "radius": 11, "degrees": 90, "height": 3, "start": [29.5, -60, -1], "fov": 55}},
+     {"name": "Tower", "from": 110, "to": 220, "transition": "dissolve", "transitionSeconds": 0.4, "camera": {"preset": "orbit", "subject": [29.5, -50, 11.5], "radius": 18, "degrees": 80, "height": 6, "start": [29.5, -60, -7], "fov": 55}},
      {"name": "House", "from": 220, "to": 310, "camera": {"preset": "travelling", "subject": [15, -58, 15], "start": [3, -60, 3], "distance": 12, "fov": 55}},
      {"name": "Reveal", "from": 310, "to": 400, "transition": "dissolve", "transitionSeconds": 0.4, "camera": {"preset": "crane", "subject": [18, -57, 14], "start": [2, -60, 26], "height": 9, "fov": 60}}],
     "titles": [{"template": "title", "text": "HOME BASE", "tick": 12}, {"template": "lower_third", "text": "The Tower", "subtitle": "Built in one night", "tick": 130}]}`.
@@ -296,7 +298,10 @@ dissolves, a lower third. 16:9, no music (add some as in example 5).
    preset ended with the camera inside the house, and both `check_camera_path` and `check_film` said `clear`: a room
    has air at the eye. The opener above is written by hand for that reason. Each shot must show its subject, and no
    shot may begin on the same framing as the one before.
-5. `check_film {}`, then a draft: `export_film {"name": "base_trailer", "resolution": "HD_720", "fps": 30}` and
+5. A title of `create_shots` lasts 100 ticks and has no `end`: a lower third that outlives its shot is cut with
+   `edit_overlay {"action": "update", "overlay": "<id from get_project sections overlays>", "end": 205}`. `replace: true`
+   clears the storyboard and the script sounds, not the titles: `undo` before building again.
+6. `check_film {}`, then a draft: `export_film {"name": "base_trailer", "resolution": "HD_720", "fps": 30}` and
    `get_sequence {}` until `done` (about 2 minutes for 20 seconds at this size), then the real one at 1080p.
 
 **Expected:** a 19.6 second film: the base from afar with its title, the tower, the front of the house along the
@@ -321,7 +326,8 @@ Alex "...A rare potato." T+230 to T+285, Alex's facepalm and Steve's laugh from 
    Alex `af_idle` T to T+20, `af_talk_a` T+20 (60), `af_present_items` T+80 (70), `af_shock` T+150 (80) with `EXPRESSION`
    `shocked|80|1.3`, `af_talk_a` T+230 (55), `af_facepalm` T+288 (60); Steve `af_listen` T+20 (85) with `EXPRESSION`
    `skeptical|90|1` at T+60, `af_shrug` T+105 (50), `af_listen` T+150 (140), `af_laugh` T+290 (50) with `EXPRESSION`
-   `happy|50|1`. With `"state": true` at the end of the batch, `problems` must be empty.
+   `happy|50|1` (an `EXPRESSION` action needs no `duration`: the ticks are in `param`). With `"state": true` at the end of
+   the batch, `problems` must be empty. `check_film` may list the hidden recorder (the player's name) overlapping someone: ignore it.
 3. Cameras: `standard_shots {"subjects": ["Alex", "Steve"], "from": T, "to": T+330, "tick": T+40, "shots": ["wide",
    "single_a", "single_b"], "side": "left", "focus": true}`, then the storyboard of example 2 with these ranges: wide
    T to T+20, Alex T+20 to T+80, Steve T+80 to T+155, Alex again T+155 to T+295 (the whole reaction in one shot: do not

@@ -10,19 +10,33 @@ to use a mod.
 
 | Skill | What it does | Made for | Download |
 |---|---|---|---|
-| [just-replay](skills/just-replay) | Makes films and pictures from your replays: cameras, actors, lights, titles, music, photos and exports. Also helps set the mod up, and picks a video format that fits your screen | Just Replay 1.4.6 | [just-replay.zip](https://github.com/laforetbrut/just-replay-resources/raw/main/downloads/just-replay.zip) |
+| [just-replay](skills/just-replay) | Makes films and pictures from your replays: cameras, actors, lights, titles, music, photos and exports. Also helps set the mod up, and picks a video format that fits your screen | Just Replay 1.4.7 | [just-replay.zip](https://github.com/laforetbrut/just-replay-resources/raw/main/downloads/just-replay.zip) |
 
 The skill follows the version of the mod: with another version, some tools may be missing or work differently.
 
 ### What is new in this version
 
-- Updated for Just Replay 1.4.6: 148 tools (35 more than for 1.4.0), the new settings, camelCase argument names.
-- Six complete examples, from the simplest to the richest: a shot around the player with a title, a dialogue in shot
-  and reverse shot with voices and subtitles, a fight with slow motion and bullet time, a posed photo, a music clip, a
-  vertical thumbnail. Each lists its calls, its checks and the result to expect.
-- Quality rules for cleaner films: no camera in a block or an actor, durations that fit, safe defaults, checks before
-  every export, a light session.
+- Made for Just Replay 1.4.7: 152 tools, 90 settings, the 3D eyebrows and expressions, the arm guard, the audio settings.
+- Nine complete examples, each one played in the game and checked in pictures: a shot around the player, a dialogue,
+  a fight, a posed photo, a music clip, a vertical cover, a trailer of a build, a comic scene with expressions and one
+  long shot without a cut. Each lists its calls, its checks and the result to expect.
+- The workflow of a film comes first in `SKILL.md`, with a table of which file to read for which request. The 150 KB
+  tool list is cut into 13 files by theme, so an assistant reads one of them instead of everything.
+- A short directing guide (shot sizes, the 180 degree rule, rhythm, light, humour, vertical video) and a table of the
+  errors the server really answers, with their fix.
 - 222 ready emotes (talk, listen, react, sit, fish, fight, fall, celebrate), with a guide to load and play them.
+
+<p>
+<img src="images/example-7-trailer-sheet.jpg" width="49%" alt="A trailer of a build: four shots">
+<img src="images/example-8-comic-scene.jpg" width="49%" alt="A comic scene with expressions">
+</p>
+<p>
+<img src="images/example-3-fight.jpg" width="62%" alt="A fight: the dodge, the hit, the fall">
+<img src="images/example-6-vertical-cover.jpg" width="17%" alt="A vertical cover">
+<img src="images/example-4-photo.jpg" width="19%" alt="A posed photo">
+</p>
+
+Frames rendered in the game by following the examples, with the default skins.
 
 ## Installation
 
@@ -45,8 +59,8 @@ Never share the token found in `config/justreplay-client.json`.
 
 The skill folder holds 222 emotes in `skills/just-replay/emotes/`. Copy the ones you want into the `justreplay/emotes/`
 folder of your game directory: they show up at once in the emote list of every actor, and an assistant plays them with
-`CUSTOM_EMOTE` (see [the guide](skills/just-replay/references/emotes.md)). Known problem: the arms of some emotes cross
-the head; the guide lists them, a fix is on its way.
+`CUSTOM_EMOTE` (see [the guide](skills/just-replay/references/emotes.md)). With Just Replay 1.4.7 no emote puts an arm through
+the head any more; the guide says which ones were checked.
 
 ## Help
 
@@ -72,20 +86,35 @@ qui apprend à un assistant IA à se servir d'un mod.
 
 | Skill | Ce qu'elle fait | Prévue pour | Téléchargement |
 |---|---|---|---|
-| [just-replay](skills/just-replay) | Fait des films et des images à partir de tes replays : caméras, acteurs, lumières, titres, musique, photos et exports. Aide aussi à configurer le mod, et choisit un format vidéo adapté à ton écran | Just Replay 1.4.6 | [just-replay.zip](https://github.com/laforetbrut/just-replay-resources/raw/main/downloads/just-replay.zip) |
+| [just-replay](skills/just-replay) | Fait des films et des images à partir de tes replays : caméras, acteurs, lumières, titres, musique, photos et exports. Aide aussi à configurer le mod, et choisit un format vidéo adapté à ton écran | Just Replay 1.4.7 | [just-replay.zip](https://github.com/laforetbrut/just-replay-resources/raw/main/downloads/just-replay.zip) |
 
 La skill suit la version du mod : avec une autre version, certains outils peuvent manquer ou marcher autrement.
 
 ### Ce qui change dans cette version
 
-- Mise à jour pour Just Replay 1.4.6 : 148 outils (35 de plus qu'en 1.4.0), les nouveaux réglages, les arguments en camelCase.
-- Six exemples complets, du plus simple au plus riche : un plan autour du joueur avec un titre, un dialogue en champ /
-  contre-champ avec voix et sous-titres, un combat avec ralenti et bullet time, une photo posée, un clip musical, une
-  miniature verticale. Chacun donne ses appels, ses vérifications et le résultat attendu.
-- Des règles de qualité pour des films plus propres : jamais de caméra dans un bloc ou un acteur, des durées qui
-  tiennent, des réglages sûrs, des vérifications avant chaque export, une séance légère.
+- Prévue pour Just Replay 1.4.7 : 152 outils, 90 réglages, les sourcils 3D et les expressions, la garde contre les bras
+  dans la tête, les réglages audio.
+- Neuf exemples complets, chacun joué dans le jeu et vérifié en images : un plan autour du joueur, un dialogue, un
+  combat, une photo posée, un clip musical, une couverture verticale, la bande-annonce d'une construction, une scène
+  comique avec expressions et un plan-séquence. Chacun donne ses appels, ses vérifications et le résultat attendu.
+- Le déroulé d'un film ouvre `SKILL.md`, avec un tableau « quel fichier lire pour quelle demande ». La liste des outils
+  (150 Ko) est découpée en 13 fichiers par thème : l'assistant en lit un seul au lieu de tout.
+- Un court guide de réalisation (valeurs de plan, règle des 180 degrés, rythme, lumière, humour, vidéo verticale) et une
+  table des erreurs que le serveur répond vraiment, avec leur solution.
 - 222 émotes prêtes (parler, écouter, réagir, s'asseoir, pêcher, se battre, tomber, faire la fête), avec un guide pour
   les charger et les jouer.
+
+<p>
+<img src="images/example-7-trailer-sheet.jpg" width="49%" alt="Une bande-annonce de construction : quatre plans">
+<img src="images/example-8-comic-scene.jpg" width="49%" alt="Une scène comique avec expressions">
+</p>
+<p>
+<img src="images/example-3-fight.jpg" width="62%" alt="Un combat : l'esquive, le coup, la chute">
+<img src="images/example-6-vertical-cover.jpg" width="17%" alt="Une couverture verticale">
+<img src="images/example-4-photo.jpg" width="19%" alt="Une photo posée">
+</p>
+
+Images rendues dans le jeu en suivant les exemples, avec les skins par défaut.
 
 ## Installation de la skill
 
@@ -110,8 +139,8 @@ Ne partage jamais le jeton qui se trouve dans `config/justreplay-client.json`.
 
 Le dossier de la skill contient 222 émotes dans `skills/just-replay/emotes/`. Copie celles que tu veux dans le dossier
 `justreplay/emotes/` du dossier de ton jeu : elles apparaissent aussitôt dans la liste des émotes de chaque acteur, et un
-assistant les joue avec `CUSTOM_EMOTE` (voir [le guide](skills/just-replay/references/emotes.md)). Problème connu : les
-bras de certaines émotes traversent la tête ; le guide les liste, un correctif est prévu.
+assistant les joue avec `CUSTOM_EMOTE` (voir [le guide](skills/just-replay/references/emotes.md)). Avec Just Replay 1.4.7, plus aucune
+émote ne passe un bras dans la tête ; le guide dit lesquelles ont été vérifiées.
 
 ## Aide
 

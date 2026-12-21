@@ -14,12 +14,17 @@ and pictures from your replays (cameras, actors, lights, titles, music, photos o
 exports). It follows the open Agent Skills format: `SKILL.md` (a short front matter with `name` and
 `description`, then the instructions) and a `references/` folder the assistant reads when it needs it.
 
-- `SKILL.md`: the workflow, the units, quality rules, known limits and the safeguards.
+- `SKILL.md`: the steps of a film, which file to read for which request, the units, quality rules, known limits and
+  the safeguards.
 - `references/connect.md`: switching the server on and connecting a client.
-- `references/tools.md`: every MCP tool with its arguments, generated from the mod's code at each release.
-- `references/examples.md`: six complete examples, from the simplest to the richest: a shot around the player with a
-  title, a dialogue in shot and reverse shot, a fight with slow motion and bullet time, a posed photo, a music clip, a
-  vertical thumbnail.
+- `references/tools.md` and `references/tools/`: every MCP tool with its arguments, generated from the mod's code at each
+  release and split into 13 files by theme (`tools.md` is the index).
+- `references/examples.md`: nine complete examples, each played in the game: a shot around the player with a title, a
+  dialogue, a fight with slow motion, a posed photo, a music clip, a vertical cover, a trailer of a build, a comic scene
+  with expressions, one long shot.
+- `references/directing.md`: shot sizes, rhythm, the 180 degree rule, light, humour, vertical video, tied to the tools.
+- `references/workflow.md`: the long form of each step, with the traps of each tool.
+- `references/troubleshooting.md`: the server's real error messages and what to do.
 - `references/emotes.md` and `emotes/`: 222 ready emotes (`af_*.json`) and a guide to load them and pick one by use.
 - `references/recipes.md`: shorter recipes and the video format for each place it is seen.
 - `references/setup.md`: help to set the mod up, settings profiles and common problems.
@@ -41,20 +46,21 @@ First switch the MCP server on in the game and connect your assistant to it: see
   files of `references/` when it asks for them.
 
 Copy the folder of the release that matches your mod version: the tool list follows the mod. This one is made for
-**Just Replay 1.4.6**.
+**Just Replay 1.4.7**.
 
 ### Emotes
 
 Copy the `af_*.json` files you want from `emotes/` into the `justreplay/emotes/` folder of the game directory. The game
 reads them at once; `list_emotes` shows their ids (the file name without `.json`) and an actor plays one with a
 `CUSTOM_EMOTE` action. [references/emotes.md](references/emotes.md) says which to use for talking, listening, reacting,
-sitting, fighting or celebrating, and lists the few whose arms cross the head.
+sitting, fighting or celebrating, and says which ones were checked against arms through the head.
 
-### What changed since 1.4.0
+### What changed since 1.4.6
 
-Updated tools and settings for 1.4.6 (35 more tools: `check_film`, `contact_sheet`, `standard_shots`, `scene_state`,
-`seat_actor`, `walk_actor`, the animation lab, compositions, media services, the export queue...), six complete
-examples, quality rules, known limits and the emotes.
+Tools and settings for 1.4.7 (152 tools: `edit_face`, `list_expressions`, `save_expression`, `delete_expression`, the
+real collision boxes of `get_block`, any picture size up to 4096, a memory gauge in `get_state`), the 3D eyebrows and
+expressions, the arm guard, the audio settings, nine examples played in the game, the directing guide, the
+troubleshooting table, and a tool reference cut by theme.
 
 ---
 
@@ -65,12 +71,18 @@ des vidéos et des images à partir de tes replays (caméras, acteurs, lumières
 transparent, exports). Il suit le format ouvert Agent Skills : `SKILL.md` (un court en-tête avec `name` et
 `description`, puis les consignes) et un dossier `references/` que l'assistant lit quand il en a besoin.
 
-- `SKILL.md` : la marche à suivre, les unités, les règles de qualité, les limites connues et les garde-fous.
+- `SKILL.md` : les étapes d'un film, quel fichier lire pour quelle demande, les unités, les règles de qualité, les
+  limites connues et les garde-fous.
 - `references/connect.md` : allumer le serveur et y brancher un client.
-- `references/tools.md` : chaque outil MCP avec ses arguments, généré depuis le code du mod à chaque version.
-- `references/examples.md` : six exemples complets, du plus simple au plus riche : un plan autour du joueur avec un
-  titre, un dialogue en champ / contre-champ, un combat avec ralenti et bullet time, une photo posée, un clip musical,
-  une miniature verticale.
+- `references/tools.md` et `references/tools/` : chaque outil MCP avec ses arguments, généré depuis le code du mod à
+  chaque version et découpé en 13 fichiers par thème (`tools.md` est l'index).
+- `references/examples.md` : neuf exemples complets, chacun joué dans le jeu : un plan autour du joueur avec un titre,
+  un dialogue, un combat avec ralenti, une photo posée, un clip musical, une couverture verticale, la bande-annonce
+  d'une construction, une scène comique avec expressions, un plan-séquence.
+- `references/directing.md` : valeurs de plan, rythme, règle des 180 degrés, lumière, humour, vidéo verticale, reliés
+  aux outils.
+- `references/workflow.md` : le détail de chaque étape, avec les pièges de chaque outil.
+- `references/troubleshooting.md` : les vrais messages d'erreur du serveur et quoi faire.
 - `references/emotes.md` et `emotes/` : 222 émotes prêtes (`af_*.json`) et un guide pour les charger et en choisir une
   selon l'usage.
 - `references/recipes.md` : des recettes plus courtes et le format vidéo selon l'endroit où elle sera vue.
@@ -94,17 +106,19 @@ Allume d'abord le serveur MCP dans le jeu et branche ton assistant dessus : voir
   `references/` quand il les demande.
 
 Prends le dossier de la version qui correspond à ton mod : la liste des outils suit le mod. Celui-ci est fait pour
-**Just Replay 1.4.6**.
+**Just Replay 1.4.7**.
 
 ### Émotes
 
 Copie les fichiers `af_*.json` que tu veux depuis `emotes/` dans le dossier `justreplay/emotes/` du dossier du jeu. Le
 jeu les lit aussitôt ; `list_emotes` donne leurs identifiants (le nom du fichier sans `.json`) et un acteur en joue une
 avec une action `CUSTOM_EMOTE`. [references/emotes.md](references/emotes.md) dit laquelle prendre pour parler, écouter,
-réagir, s'asseoir, se battre ou faire la fête, et liste les rares dont les bras traversent la tête.
+réagir, s'asseoir, se battre ou faire la fête, et dit lesquelles ont été vérifiées contre les bras dans la tête.
 
-### Ce qui change depuis la 1.4.0
+### Ce qui change depuis la 1.4.6
 
-Outils et réglages mis à jour pour la 1.4.6 (35 outils de plus : `check_film`, `contact_sheet`, `standard_shots`,
-`scene_state`, `seat_actor`, `walk_actor`, le labo d'animation, les compositions, les services de médias, la file
-d'exports...), six exemples complets, des règles de qualité, les limites connues et les émotes.
+Outils et réglages pour la 1.4.7 (152 outils : `edit_face`, `list_expressions`, `save_expression`,
+`delete_expression`, les vraies boîtes de collision de `get_block`, des images de toute taille jusqu'à 4096, une jauge
+mémoire dans `get_state`), les sourcils 3D et les expressions, la garde contre les bras dans la tête, les réglages
+audio, neuf exemples joués dans le jeu, le guide de réalisation, la table de dépannage et une référence des outils
+découpée par thème.

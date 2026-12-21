@@ -8,12 +8,15 @@ for what depends on your call). A refused call changed nothing: fix the argument
 | Message | Cause | Fix |
 |---|---|---|
 | `A square needs x, z and radius` (`ground_height`) | `radius` is required | add `"radius": 0` for one column |
+| `Argument 'x' must be a whole number from -30000000 to 30000000 (got 20.5)` (`ground_height`) | block coordinates only | `"x": 20` |
+| `Unknown argument 'entity'. Arguments of this tool: id, from, to, step, samples` (`get_entity_track`) | the argument is `id` | `"id": "recorder"` |
 | `A free camera needs x, y and z (the eye position)` (`render_frames`) | `camera: "free"` does not use `set_camera` | give `x`, `y`, `z`, `yaw`, `pitch` in the call |
 | `Argument 'camera' must be one of: auto, project, current, free (got "...")` (`render_frames`) | a camera name is not accepted here | `edit_cut` puts the camera in the film, then `camera: "project"` (the default) draws it |
 | `The project has no camera keyframes to check` (`check_camera_path`) | only FOLLOW or STATIC cameras | not an error: use `check_film`; a PATH camera has keyframes |
 | `Give x and z (the feet of the actor), with y or without it to stand it on the ground there` (`edit_actor_keyframe`) | a key needs both | give `x` and `z` every time |
 | `No entity 'Knight' in the replay at tick 62, where the clip starts (list_entities at that tick gives the ids; an actor is also actor:<id>)` | audio `entity`, camera `target` and `lookAt` want an id | write `actor:<id>` (from `scene_state` or the answer of `edit_actor`) |
 | `No entity 'Knight' in the world at the play head for 'target' ...` | same, for a FOLLOW camera | `actor:<id>` |
+| `No entity 'Alex' in the replay at tick 40 (list_entities at that tick gives the ids; ...)` (`standard_shots`, with a name) | the name is not unique: a `batch` run twice makes two Alex | `scene_state` lists the actors; `undo {"steps": 1}` takes the second batch back; then the name, or `actor:<id>`, works |
 | `Give x, y and z together (the eye position)` (`edit_camera` update) | a position is all or nothing | send the three |
 | `A PATH camera takes 'fov' from its keyframes: edit_camera_keyframe sets it` | `fov` on `edit_camera add` of a PATH | put `fov` in each `edit_camera_keyframe` |
 | `No camera has the id or name 'Sequence' (get_project with sections=cameras gives them)` | the call that makes the camera failed before | read the first failure of the `batch` |
@@ -40,7 +43,7 @@ for what depends on your call). A refused call changed nothing: fix the argument
 | Presets zoom in oddly | the current view carries the lens of a photo (`fov` 24) | `set_camera` with `fov` 60 to 70 before the preset |
 | The export is much longer than the film | the cut track has no end, or a cut sits on the tick where you set the end (`cut_on_beats` puts one on `to`) | `edit_cut {"action": "remove", "tick": T}`, then `edit_cut {"action": "end", "tick": T}`; the answer's `trackEnd` must be your end |
 | `check_film` lists something at ticks after your film | it samples the cut track to the end of the replay | ignore those ticks |
-| `check_film` flags the recorder (`in_head`, `feet_in_ground`) | the hidden recorder is still checked | ignore it when it is hidden and not in your shot |
+| `check_film` flags the recorder, or an overlap with it (its name is the player's) (`in_head`, `feet_in_ground`) | the hidden recorder is still checked | ignore it when it is hidden and not in your shot |
 | A title is missing from frames and exports, other actors are gone, the picture is graded | the photo scene is still shown after a photo | see "Photo mode" in `workflow.md`: reopen the replay, or switch the photo scene off; take photos last |
 | The export file name has `_00m15s-00m21s` added | the setting "range in file name" | `get_export` and `list_exports` give the real name |
 | A freeze with `orbit` and `push` holds the picture and the camera does not move | seen on 1.4.7 in exports with static, follow and path cameras | judge it in a draft; if nothing moves, keep the freeze without them |

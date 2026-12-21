@@ -17,7 +17,9 @@ missing; on a newer one trust what `tools/list` returns.
 1. **Understand the request.** What is shown, how long, where it will be seen (screen shape and size: `references/
    workflow.md`, `recipes.md` section 10), with music or not, which characters. Nobody may be there to answer: pick the
    sensible default, say it in the final message. A request for a "fight" or a "sketch" on a replay that has none means
-   staging actors, not hunting for the scene.
+   staging actors (examples 3 and 8), not hunting for the scene; a vertical film is the same film shot from farther
+   away (`directing.md`, "Vertical"). Positions in the examples are samples: take the ground and the places from
+   your replay.
 2. **Look at the replay.** `get_state` first (version, replay open?). `list_replays`, `open_replay`. Then `get_project`,
    `list_markers` (the person's notes), `get_entity_track` of who moves, `ground_height` (it needs `radius`), and a few
    pictures: `render_frames` with a free camera (`camera: "free"` needs `x`, `y`, `z`). Find the place and the moment
@@ -61,8 +63,11 @@ move any object), `audio` (sound, beats, voices, subtitles), `montage` (shots, s
 
 - Time is in **ticks, 20 per second**. 5 seconds = 100 ticks. Most tools also accept text like `1:02.5`.
 - Yaw 0 looks south (+Z), 90 west (-X), 180 north, -90 east. Positive pitch looks **down**. `fov` is vertical, degrees.
-- Cameras are placed by their **eye**; actors by their **feet**. `get_project` stores camera keyframes by the feet,
+- Cameras are placed by their **eye**; actors by their **feet** (`edit_camera` and `set_camera` take the eye, their
+  answers and `get_project` show the feet). `get_project` stores camera keyframes by the feet,
   1.62 blocks lower: add 1.62 before giving those numbers to `set_camera`.
+- Tools that look at one entity (`get_entity`, `get_entity_track`) take `id`, not `entity`. `ground_height` takes whole
+  numbers for `x` and `z`, plus `radius`.
 - Entities are named by `ref`: `recorder` (the player who recorded), `actor:<id>` (an editor actor) or a UUID. Audio
   `entity`, camera `target` and `lookAt` want that form; the plain name works in `actor` arguments only.
 - A call with a wrong argument changes nothing and says what to fix: read the message, correct, call again. An answer
@@ -82,7 +87,8 @@ move any object), `audio` (sound, beats, voices, subtitles), `montage` (shots, s
 
 A film that looks clean is made of checks, not of luck.
 
-1. **No camera in a block or in an actor.** `check_film` (`camera_in_block`, `camera_in_entity`) and, for keyframed
+1. **No camera in a block or in an actor.** `check_film` (it reads the whole replay, not only your film: ignore what it
+   lists after your end tick, or about the hidden recorder) (`camera_in_block`, `camera_in_entity`) and, for keyframed
    cameras, `check_camera_path {"camera": "project"}` (it must come back `clear`). Neither sees a camera inside an
    empty room: `contact_sheet` does. Close shots stand at least a block and a half from the face. Move the camera, not
    the actors.
@@ -110,7 +116,8 @@ A film that looks clean is made of checks, not of luck.
 8. **Restart before the big export.** After many rebuilds the game keeps memory and shader state. Before a long or
    final export ask the person to restart the game and reopen the replay, then `get_state`, the checks, `start_export`.
    Never restart it yourself, and never while an export runs.
-9. **One change at a time you can undo.** `batch` for a set of related edits, `undo {"steps": n}` for a wrong one. Keep
+9. **One change at a time you can undo.** `batch` for a set of related edits, `undo {"steps": n}` for a wrong one. A `batch` is one undo step and
+   is not safe to run twice (it adds the actors twice): `scene_state` before repeating. Keep
    the person's own cameras, markers and actors: add yours, named clearly.
 10. **Photos last.** The photo scene stays shown after a photo and changes what frames and exports show. Finish and
     export the film first (`references/workflow.md`, "Photo mode").

@@ -59,6 +59,14 @@ shot from the left.
   face sharp; `project_to_screen` tells where the subject lands.
 - Always `check_camera_path {"camera": "project"}` after a move, then look at the first, middle and last frame.
 
+## Vertical (9:16)
+
+A vertical frame is about a third as wide as a 16:9 one, so a camera placed for 16:9 cuts the sides. Stand farther, not
+much: a two-person action 7 to 9 blocks away with `fov` 60 to 65 (a single person 6 to 7 blocks with `fov` 40, as in
+example 6), pitched 8 to 10 degrees down so the sky does not take half the picture, with the camera centred on where
+the bodies end up (a fallen actor lies 2 blocks from where he stood), and the action on one line toward the camera. Check at the real shape with `render_export_frame {"aspect": "VERTICAL"}` or `render_frames` at `405x720`.
+Titles stay out of the top 15 % and the bottom 20 %. A phone video is 8 to 15 seconds: 180 ticks is 9 seconds.
+
 ## Light and mood
 
 - One idea per scene: warm low sun (`set_world {"timeMode": "FIXED", "time": 12000}` and `set_world_mood`), cold night with one lantern,
