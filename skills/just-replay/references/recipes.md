@@ -10,11 +10,12 @@ See example 1 of `examples.md`.
 
 ## 2. Two-shot dialogue between two actors
 
-See example 2 of `examples.md` (shot and reverse shot, voices and subtitles).
+See example 2 of `examples.md` (shot and reverse shot, voices and subtitles); a comic version with expressions is
+example 8 and one continuous shot is example 9.
 
 ## 3. Trailer cut to music
 
-The beat-synced version is example 5 of `examples.md`. A trailer over several replays:
+A trailer of a build is example 7 of `examples.md`, the beat-synced version example 5. A trailer over several replays:
 `start_sequence_export {"parts": [...], "music": "theme.ogg"}`, followed by `get_sequence`. Lower the recorded sound
 under the music with `set_audio_mix {"gameVolume": 0.3}`, fade with `set_effects {"fadeIn": 20, "fadeOut": 30}`.
 
@@ -128,9 +129,9 @@ for `done` between them. The window is the exact part of the 16:9 picture, never
 A `maxSizeMb` too small for the size, fps and length is refused with the least size that works: lower the size or
 fps, or export a shorter part, and say so. Check before the full render, at the final shape:
 `render_export_frame {"tick": T, "aspect": ...}` draws one frame at the real export size into the export folder
-and returns a small copy to look at; `render_frame` gives at most 1280 a side and 1280x720 pixels in all, so ask
-for the same ratio (`1280x720` for 16:9, `405x720` for 9:16, `1280x540` for 21:9, `720x720` for 1:1,
-`576x720` for 4:5) at the first tick of each shot. Keep titles, subtitles and the subject inside the safe area: the
+and returns a small copy to look at; `render_frame` takes any size up to 4096 a side (640 wide by default), so ask for
+the same ratio at a size you can read (`640x360` for 16:9, `405x720` for 9:16, `640x270` for 21:9, `720x720` for
+1:1, `576x720` for 4:5) at the first tick of each shot. Keep titles, subtitles and the subject inside the safe area: the
 middle 90 % of each side, and for 9:16 phone videos away from the top 15 % and bottom 20 % where the apps draw
 their buttons. After the export, `list_exports` gives the file and its size: say both. Never change the person's
 screen or system settings to make a format.

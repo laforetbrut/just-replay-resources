@@ -121,13 +121,26 @@ Odd ones: look at a frame before using them.
 
 `strain` H 44, `flap` L 9, `perch` L 48
 
-## Known problem: arms through the head
+## Arms through the head
 
 The mod's animation check (`check_animation`, the one pose mode uses) finds arms or hands that go 4 pixels or more
-into the head at some tick in these emotes: `throw_back_sit`, `fall_back_ko`, `topple`, `run_panic`, `sit_up_shock`, `ko_lying`, `slash`, `hair`, `flail`, `fly_flop`, `sky_tumble`, `dab`, `hold_head_bucket`, `vr`, `lounge`, `flail_air`, `cheer_rod`, `cheer`. Several of them put a hand on the head
-on purpose (`hair`, `facepalm`, `hold_head_bucket`, `vr`) and look right; for the others look at the frames, and use
-another emote or a different camera angle when a hand disappears. About 80 other emotes brush the head by 1 to 4
-pixels, which a camera does not see. A fix is planned for a later version of the mod: this list will shrink.
+into the head at some tick in these 18 emotes: `throw_back_sit`, `fall_back_ko`, `topple`, `run_panic`, `sit_up_shock`,
+`ko_lying`, `slash`, `hair`, `flail`, `fly_flop`, `sky_tumble`, `dab`, `hold_head_bucket`, `vr`, `lounge`, `flail_air`,
+`cheer_rod`, `cheer`. Just Replay 1.4.7 has an arm guard: whatever moves an actor's arms, a last check before the model is
+drawn turns an arm that goes into the head (or the 3D brows) just enough to clear it. All 18 were played on Steve and
+Alex skins and looked at in frames on 1.4.7: no hand goes through the head. `hair`, `facepalm`, `hold_head_bucket`, `vr` and
+`dab` put a hand on the head or the face on purpose and look right; the guard lets a hand rest on the face but not
+through a brow. The files are unchanged: the check still lists them, because it reads the animation before the guard.
 
-Other things worth a look on a frame: a few emotes push a neck, a waist or a wrist past its limit (`af_yip`,
-`af_all_fours`, `af_crawl`, `af_fly_dash`, `af_matrix_dodge`, `af_thumbs_up`): the game plays them as made.
+On a mod older than 1.4.7 the same emotes can put a hand into the head: look at the frames and use another emote or
+another camera angle. Other things worth a look on a frame: a few emotes push a neck, a waist or a wrist past its limit
+(`af_yip`, `af_all_fours`, `af_crawl`, `af_fly_dash`, `af_matrix_dodge`, `af_thumbs_up`): the game plays them as made.
+
+## Sitting and lying
+
+- A seated emote (`*_sit`): put the actor on a seat first with `seat_actor` (it reads the block under the hips, a
+  plank, a slab, stairs, a chair), then play the emote. The hips rest on the seat; `scene_state` then says the feet
+  are `sunk`, which is the pose's own lift and is right.
+- A lying emote (`fall_back_ko`, `ko_lying`, `topple`) rests on the ground without any change of height.
+- Gestures that use the hands (`talk_*`, `present_*`, `shrug`) read well from 2.5 blocks; farther the arms are small,
+  closer the head fills the frame and a hand near the face matters: look at the frame.

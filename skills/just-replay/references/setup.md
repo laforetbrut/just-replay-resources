@@ -100,6 +100,18 @@ Then tell what worked and what did not, in one short list. Never claim a step yo
 | No sound | the replay has sound when played? audio clips muted (`get_project` section `audio`)? | game sounds go quiet outside x0.5 to x2 speed; MP3 must be converted to OGG or WAV |
 | Export stopped (crash) | `list_exports` lists it under `interrupted` | `resume_export` goes on from the last part (`export.resumeSeconds`, 10 s by default); or the title screen's Resume |
 
+### Mods and settings added in 1.4.7
+
+- **ParCool 4.0.2** (NeoForge 1.21.1, with or without Epic Fight): slides, fast runs, vaults and stamina replay as
+  recorded, seeks included. Nothing to set.
+- **Sound under slow motion**: each montage track either follows the slow motion and freezes of the film or stays in
+  real time (`followSpeed` of the track); voices, effects and music can duck each other per track
+  (`set_audio_mix`), and an export can write one audio file per stem next to the film. `settings.md` lists the audio
+  settings.
+- **3D eyebrows** (setting `eyebrows`, off by default): needed for `edit_face` and the `EXPRESSION` action; only the
+  person can switch it on, in the Editor section of the settings.
+- **Memory**: `get_state` has a `memory` gauge that warns from 85 %; reopen the replay when it is high.
+
 ## 9. Safety rules
 
 - Never ask for the token, never print, copy or store it: the person puts it in the client themselves.
