@@ -1,6 +1,6 @@
 # Ready emotes
 
-357 emotes in `emotes/` (files `af_<name>.json`, format `justreplay_emote` 1): short body animations for
+371 emotes in `emotes/` (files `af_<name>.json`, format `justreplay_emote` 1): short body animations for
 player actors. Each one is an emote of the mod, the same kind `save_emote` writes, so it plays with a
 `CUSTOM_EMOTE` action and can be opened in pose mode (`edit_emote`) and changed.
 
@@ -14,7 +14,7 @@ player actors. Each one is an emote of the mod, the same kind `save_emote` write
 3. `list_emotes {}` gives the ids. The id of a file is its name without `.json`: `af_talk_a`. It also gives the
    length in ticks and whether the emote loops or holds its last pose.
 
-Copy only what the film uses: 357 ids make a long answer. `list_emotes` shows the built-in `justreplay:` emotes too.
+Copy only what the film uses: 371 ids make a long answer. `list_emotes` shows the built-in `justreplay:` emotes too.
 
 ## Play one on an actor
 
@@ -48,7 +48,7 @@ at the side, `_m` is the mirrored gesture. Every file name starts with `af_`.
 
 Standing, looping. Pair with a voice clip or `talk_*` subtitles; vary the emote between lines so nobody repeats one gesture.
 
-`talk_a` L 50, `talk_a_rod` L 50, `talk_a_bucket` L 50, `talk_b` L 46, `talk_hold` L 50, `talk_l` L 50, `talk_ticket` L 50, `tell_a` L 60, `tell_a_rod` L 60, `tell_a_bucket` L 60, `tell_old` L 30, `mic` L 50, `presenter` H 40, `present_left` H 40, `present_items` H 60, `rant_arms` L 16, `rant_point` L 10, `shout_cupped` L 24, `proud_shout` L 14, `count` L 20, `whistle` H 24, `talk_a_low` L 50, `talk_a_m` L 50, `talk_b_low` L 46, `talk_b_m` L 46, `drunk_talk` L 32, `smoke_talk` H 40, `whisper` H 40, `lean_in` H 40, `read_letter` H 40, `toolbox_raise` H 40, `kneel_show_sample` H 60, `rant_point_low` L 14
+`talk_a` L 50, `talk_a_rod` L 50, `talk_a_bucket` L 50, `talk_b` L 46, `talk_hold` L 50, `talk_l` L 50, `talk_ticket` L 50, `tell_a` L 60, `tell_a_rod` L 60, `tell_a_bucket` L 60, `tell_old` L 30, `mic` L 50, `presenter` H 40, `present_left` H 40, `present_items` H 60, `rant_arms` L 16, `rant_point` L 10, `shout_cupped` L 24, `proud_shout` L 14, `count` L 20, `whistle` H 24, `talk_a_low` L 50, `talk_a_m` L 50, `talk_b_low` L 46, `talk_b_m` L 46, `drunk_talk` L 32, `smoke_talk` H 40, `whisper` H 40, `lean_in` H 40, `read_letter` H 40, `toolbox_raise` H 40, `kneel_show_sample` H 60, `rant_point_low` L 14, `cover_ears_hum` L 44, `stare_upside_down` H 40, `look_at_own_clothes` H 60, `show_him_talking` H 40, `sit_stiff` H 20, `stare_back_upside_down` H 40
 
 ### Listen and look
 
@@ -108,13 +108,13 @@ Ends of a fight and accidents. Lying poses turn the body at the feet: check a fr
 
 Cheers, victory and still poses (a hold is a good photo pose).
 
-`cheer` L 12, `jump_joy` L 14, `victory_pump` L 10, `dab` H 40, `biceps` H 44, `pose_hero` H 40, `pose_peace` H 40, `pose_lean` H 40, `pose_up` H 40, `sip` L 32, `sommelier` L 62, `drink_stand` L 40, `cheer_b` L 12, `glam_pose` H 40, `point_sky` H 40, `toast_b` H 30, `sip_b` L 40, `pour_b` H 30
+`cheer` L 12, `jump_joy` L 14, `victory_pump` L 10, `dab` H 40, `biceps` H 44, `pose_hero` H 40, `pose_peace` H 40, `pose_lean` H 40, `pose_up` H 40, `sip` L 32, `sommelier` L 62, `drink_stand` L 40, `cheer_b` L 12, `glam_pose` H 40, `point_sky` H 40, `toast_b` H 30, `sip_b` L 40, `pour_b` H 30, `dinner_sit` L 48, `dinner_upside_down` L 48
 
 ### Work and props
 
 Keyboard, phone, food, pouring, carrying; several expect a prop in the hand.
 
-`type` L 12, `type_tired` L 40, `write` L 22, `pc_play` L 16, `pc_win` H 40, `vr` L 30, `check_phone` L 48, `phone_call` L 40, `eat` L 38, `cream` L 24, `serve` L 24, `pour_bucket` H 40, `pour_ground_l` H 40, `pour_stand` H 30, `set_down` H 26, `carpet_throw` H 28, `unroll_on_counter` H 24, `feet_rub` L 20, `lava_throw` H 28, `light_from_bucket` H 70, `hair` H 64, `kneel_one` H 40, `yank` H 40, `hold_head_bucket` H 40, `grab_eat` H 40, `napkin` H 26, `shampoo` L 16, `open_suitcase` H 40, `kick_open` H 40, `smoke_drag` H 60, `lean_light` H 52
+`type` L 12, `type_tired` L 40, `write` L 22, `pc_play` L 16, `pc_win` H 40, `vr` L 30, `check_phone` L 48, `phone_call` L 40, `eat` L 38, `cream` L 24, `serve` L 24, `pour_bucket` H 40, `pour_ground_l` H 40, `pour_stand` H 30, `set_down` H 26, `carpet_throw` H 28, `unroll_on_counter` H 24, `feet_rub` L 20, `lava_throw` H 28, `light_from_bucket` H 70, `hair` H 64, `kneel_one` H 40, `yank` H 40, `hold_head_bucket` H 40, `grab_eat` H 40, `napkin` H 26, `shampoo` L 16, `open_suitcase` H 40, `kick_open` H 40, `smoke_drag` H 60, `lean_light` H 52, `warm_hands_ground` L 60, `lift_wait` L 80, `press_button` H 24, `fill_form` L 22, `stroke_floor` L 36, `hold_up_three` H 40
 
 ### Two on a bench
 
