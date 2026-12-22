@@ -63,6 +63,8 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_cheer_b` | loop | 12 | 0.6 | Party and poses |
 | `af_cheer_rod` | loop | 12 | 0.6 | Fishing |
 | `af_clap` | loop | 8 | 0.4 | Greet and be friendly |
+| `af_cling_and_slip` | holds the last pose | 24 | 1.2 | Hit, fall and knocked out |
+| `af_cling_to_edge` | loop | 14 | 0.7 | Hit, fall and knocked out |
 | `af_cough_b` | holds the last pose | 30 | 1.5 | React |
 | `af_cough_sit` | holds the last pose | 30 | 1.5 | Sit and stand up |
 | `af_cough_smoker` | holds the last pose | 50 | 2.5 | React |
@@ -79,6 +81,7 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_dive` | holds the last pose | 40 | 2.0 | Hit, fall and knocked out |
 | `af_divine` | loop | 60 | 3.0 | React |
 | `af_drink_stand` | loop | 40 | 2.0 | Party and poses |
+| `af_drop_flat_back` | holds the last pose | 40 | 2.0 | Hit, fall and knocked out |
 | `af_drunk_sit` | loop | 44 | 2.2 | Sit and stand up |
 | `af_drunk_sit_b` | loop | 44 | 2.2 | Sit and stand up |
 | `af_drunk_stand` | loop | 48 | 2.4 | Stand and wait |
@@ -115,6 +118,7 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_glam_pose` | holds the last pose | 40 | 2.0 | Party and poses |
 | `af_goo_shake` | loop | 6 | 0.3 | Hit, fall and knocked out |
 | `af_grab_eat` | holds the last pose | 40 | 2.0 | Work and props |
+| `af_greet_politely` | holds the last pose | 60 | 3.0 | Greet and be friendly |
 | `af_hair` | holds the last pose | 64 | 3.2 | Work and props |
 | `af_hammer_idle` | loop | 50 | 2.5 | Stand and wait |
 | `af_hand_on_heart` | holds the last pose | 80 | 4.0 | Greet and be friendly |
@@ -123,6 +127,7 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_head_down_sad` | loop | 80 | 4.0 | React |
 | `af_hiccup` | loop | 18 | 0.9 | React |
 | `af_hit_back` | holds the last pose | 20 | 1.0 | Fight and power |
+| `af_hold_back_by_arm` | holds the last pose | 60 | 3.0 | Greet and be friendly |
 | `af_hold_head_bucket` | holds the last pose | 40 | 2.0 | Work and props |
 | `af_hook_sit` | holds the last pose | 40 | 2.0 | Fishing |
 | `af_hug` | holds the last pose | 40 | 2.0 | Greet and be friendly |
@@ -139,6 +144,7 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_ki_block` | holds the last pose | 40 | 2.0 | Fight and power |
 | `af_kick_open` | holds the last pose | 40 | 2.0 | Work and props |
 | `af_kneel_one` | holds the last pose | 40 | 2.0 | Work and props |
+| `af_kneel_show_sample` | holds the last pose | 60 | 3.0 | Talk and present |
 | `af_knuckle_crack` | holds the last pose | 24 | 1.2 | Fight and power |
 | `af_ko_lying` | loop | 60 | 3.0 | Hit, fall and knocked out |
 | `af_land_catch_sit` | holds the last pose | 40 | 2.0 | Fishing |
@@ -176,6 +182,7 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_oh_oh` | holds the last pose | 40 | 2.0 | React |
 | `af_open_suitcase` | holds the last pose | 40 | 2.0 | Work and props |
 | `af_out_of_breath` | holds the last pose | 40 | 2.0 | React |
+| `af_panting` | loop | 14 | 0.7 | React |
 | `af_pat_down` | loop | 20 | 1.0 | Greet and be friendly |
 | `af_pat_over` | loop | 20 | 1.0 | Greet and be friendly |
 | `af_pat_shoulder` | loop | 16 | 0.8 | Greet and be friendly |
@@ -216,6 +223,7 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_rally` | holds the last pose | 40 | 2.0 | Fight and power |
 | `af_rant_arms` | loop | 16 | 0.8 | Talk and present |
 | `af_rant_point` | loop | 10 | 0.5 | Talk and present |
+| `af_rant_point_low` | loop | 14 | 0.7 | Talk and present |
 | `af_reach_out_far` | holds the last pose | 40 | 2.0 | React |
 | `af_reach_out_far_l` | holds the last pose | 40 | 2.0 | React |
 | `af_read_letter` | holds the last pose | 40 | 2.0 | Talk and present |
@@ -226,6 +234,7 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_run` | loop | 12 | 0.6 | Move |
 | `af_run_back` | loop | 14 | 0.7 | Move |
 | `af_run_carry` | loop | 12 | 0.6 | Move |
+| `af_run_look_back` | loop | 12 | 0.6 | Move |
 | `af_run_love` | loop | 14 | 0.7 | Move |
 | `af_run_panic` | loop | 10 | 0.5 | Move |
 | `af_run_sword` | loop | 12 | 0.6 | Move |
@@ -234,6 +243,7 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_salute` | holds the last pose | 40 | 2.0 | Greet and be friendly |
 | `af_scandal_sit` | holds the last pose | 56 | 2.8 | Sit and stand up |
 | `af_scandal_sit_b` | holds the last pose | 56 | 2.8 | Sit and stand up |
+| `af_scratch_ground` | loop | 12 | 0.6 | On all fours |
 | `af_scratch_head` | loop | 16 | 0.8 | Stand and wait |
 | `af_scream` | loop | 6 | 0.3 | React |
 | `af_serve` | loop | 24 | 1.2 | Work and props |
@@ -259,6 +269,8 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_sit_down` | holds the last pose | 17 | 0.8 | Sit and stand up |
 | `af_sit_edge` | loop | 80 | 4.0 | Sit and stand up |
 | `af_sit_fish` | loop | 60 | 3.0 | Sit and stand up |
+| `af_sit_look_behind_l` | holds the last pose | 40 | 2.0 | Listen and look |
+| `af_sit_look_behind_r` | holds the last pose | 40 | 2.0 | Listen and look |
 | `af_sit_up_shock` | holds the last pose | 24 | 1.2 | React |
 | `af_sky_tumble` | loop | 12 | 0.6 | Hit, fall and knocked out |
 | `af_slash` | holds the last pose | 26 | 1.3 | Fight and power |
@@ -273,6 +285,7 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_sommelier` | loop | 62 | 3.1 | Party and poses |
 | `af_spit` | holds the last pose | 30 | 1.5 | React |
 | `af_splatted` | holds the last pose | 70 | 3.5 | Hit, fall and knocked out |
+| `af_squint_at` | holds the last pose | 60 | 3.0 | Listen and look |
 | `af_stand_up` | holds the last pose | 18 | 0.9 | Sit and stand up |
 | `af_stand_up_bucket` | holds the last pose | 18 | 0.9 | Sit and stand up |
 | `af_stand_up_rod` | holds the last pose | 18 | 0.9 | Sit and stand up |
@@ -314,15 +327,21 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_topple` | holds the last pose | 40 | 2.0 | Hit, fall and knocked out |
 | `af_toss_side_sit` | holds the last pose | 32 | 1.6 | Fishing |
 | `af_touch_ears` | holds the last pose | 40 | 2.0 | React |
+| `af_trapdoor_drop` | holds the last pose | 20 | 1.0 | Hit, fall and knocked out |
 | `af_tread_point` | loop | 20 | 1.0 | Move |
 | `af_tread_water` | loop | 20 | 1.0 | Move |
+| `af_tube_slide_complain` | loop | 24 | 1.2 | Move |
+| `af_tube_slide_relaxed` | loop | 40 | 2.0 | Move |
+| `af_tube_slide_scream` | loop | 12 | 0.6 | Move |
 | `af_type` | loop | 12 | 0.6 | Work and props |
 | `af_type_tired` | loop | 40 | 2.0 | Work and props |
 | `af_unroll_on_counter` | holds the last pose | 24 | 1.2 | Work and props |
 | `af_uppercut` | holds the last pose | 26 | 1.3 | Fight and power |
 | `af_vampire` | holds the last pose | 50 | 2.5 | React |
+| `af_vault_over` | holds the last pose | 18 | 0.9 | Move |
 | `af_victory_pump` | loop | 10 | 0.5 | Party and poses |
 | `af_vr` | loop | 30 | 1.5 | Work and props |
+| `af_wade_run` | loop | 14 | 0.7 | Move |
 | `af_wait_proud` | holds the last pose | 40 | 2.0 | Stand and wait |
 | `af_walk` | loop | 20 | 1.0 | Move |
 | `af_walk_back` | loop | 24 | 1.2 | Move |

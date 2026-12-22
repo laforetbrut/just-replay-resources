@@ -26,7 +26,7 @@
         "keys": [
          {
           "tick": 0,
-          "value": -98.0,
+          "value": -74.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -37,7 +37,7 @@
          },
          {
           "tick": 24,
-          "value": -98.0,
+          "value": -74.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -52,7 +52,7 @@
         "keys": [
          {
           "tick": 0,
-          "value": -54.0,
+          "value": 6.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -63,7 +63,7 @@
          },
          {
           "tick": 24,
-          "value": -54.0,
+          "value": 6.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -78,7 +78,7 @@
         "keys": [
          {
           "tick": 0,
-          "value": -6.0,
+          "value": 0.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -89,7 +89,7 @@
          },
          {
           "tick": 24,
-          "value": -6.0,
+          "value": 0.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -109,7 +109,7 @@
         "keys": [
          {
           "tick": 0,
-          "value": -98.0,
+          "value": -74.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -120,7 +120,7 @@
          },
          {
           "tick": 24,
-          "value": -98.0,
+          "value": -74.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -135,7 +135,7 @@
         "keys": [
          {
           "tick": 0,
-          "value": 54.0,
+          "value": -6.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -146,7 +146,7 @@
          },
          {
           "tick": 24,
-          "value": 54.0,
+          "value": -6.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -161,7 +161,7 @@
         "keys": [
          {
           "tick": 0,
-          "value": 6.0,
+          "value": 0.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -172,7 +172,7 @@
          },
          {
           "tick": 24,
-          "value": 6.0,
+          "value": 0.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -192,7 +192,7 @@
         "keys": [
          {
           "tick": 0,
-          "value": -110.0,
+          "value": -108.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -203,7 +203,7 @@
          },
          {
           "tick": 24,
-          "value": -110.0,
+          "value": -108.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -223,7 +223,7 @@
         "keys": [
          {
           "tick": 0,
-          "value": -110.0,
+          "value": -108.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -234,7 +234,7 @@
          },
          {
           "tick": 24,
-          "value": -110.0,
+          "value": -108.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -1014,7 +1014,7 @@
         "keys": [
          {
           "tick": 0,
-          "value": -24.0,
+          "value": 0.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -1025,7 +1025,7 @@
          },
          {
           "tick": 24,
-          "value": -24.0,
+          "value": 0.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -1071,7 +1071,7 @@
         "keys": [
          {
           "tick": 0,
-          "value": -24.0,
+          "value": 0.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -1082,7 +1082,7 @@
          },
          {
           "tick": 24,
-          "value": -24.0,
+          "value": 0.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",

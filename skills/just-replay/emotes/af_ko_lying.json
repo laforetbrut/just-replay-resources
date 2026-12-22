@@ -78,7 +78,7 @@
         "keys": [
          {
           "tick": 0,
-          "value": 60.0,
+          "value": -30.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -89,7 +89,7 @@
          },
          {
           "tick": 60,
-          "value": 60.0,
+          "value": -30.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -161,7 +161,7 @@
         "keys": [
          {
           "tick": 0,
-          "value": -60.0,
+          "value": 30.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
@@ -172,7 +172,7 @@
          },
          {
           "tick": 60,
-          "value": -60.0,
+          "value": 30.0,
           "interp": "BEZIER",
           "handleIn": "AUTO_CLAMPED",
           "handleOut": "AUTO_CLAMPED",
