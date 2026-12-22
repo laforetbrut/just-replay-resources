@@ -217,6 +217,7 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_rant_arms` | loop | 16 | 0.8 | Talk and present |
 | `af_rant_point` | loop | 10 | 0.5 | Talk and present |
 | `af_reach_out_far` | holds the last pose | 40 | 2.0 | React |
+| `af_reach_out_far_l` | holds the last pose | 40 | 2.0 | React |
 | `af_read_letter` | holds the last pose | 40 | 2.0 | Talk and present |
 | `af_recoil_slow` | holds the last pose | 40 | 2.0 | React |
 | `af_reel_sit` | loop | 8 | 0.4 | Fishing |

@@ -1,6 +1,6 @@
 # Ready emotes
 
-337 emotes in `emotes/` (files `af_<name>.json`, format `justreplay_emote` 1): short body animations for
+338 emotes in `emotes/` (files `af_<name>.json`, format `justreplay_emote` 1): short body animations for
 player actors. Each one is an emote of the mod, the same kind `save_emote` writes, so it plays with a
 `CUSTOM_EMOTE` action and can be opened in pose mode (`edit_emote`) and changed.
 
@@ -14,7 +14,7 @@ player actors. Each one is an emote of the mod, the same kind `save_emote` write
 3. `list_emotes {}` gives the ids. The id of a file is its name without `.json`: `af_talk_a`. It also gives the
    length in ticks and whether the emote loops or holds its last pose.
 
-Copy only what the film uses: 337 ids make a long answer. `list_emotes` shows the built-in `justreplay:` emotes too.
+Copy only what the film uses: 338 ids make a long answer. `list_emotes` shows the built-in `justreplay:` emotes too.
 
 ## Play one on an actor
 
@@ -66,7 +66,7 @@ Idle bodies for the background and the moments between lines.
 
 A single beat of surprise, doubt, joy or shame; most hold their last pose.
 
-`shrug` H 28, `shrug_rod` H 28, `shrug_bucket` H 28, `shock` H 40, `shock_rod` H 40, `shock_bucket` H 40, `facepalm` H 44, `facepalm_l` H 44, `facepalm_rod` H 44, `laugh` L 16, `nope` L 20, `eureka` H 40, `caught` H 60, `despair` H 40, `shy` L 20, `smitten` L 32, `sneeze` H 30, `yip` H 24, `wipe_tear` H 30, `head_down_sad` L 80, `recoil_slow` H 40, `no_breath` H 34, `out_of_breath` H 40, `yawn_stretch` H 40, `shiver` L 6, `soaked` L 15, `evil` L 20, `vampire` H 50, `worship` L 40, `divine` L 60, `sit_up_shock` H 24, `shrug_low` H 28, `shrug_m` H 28, `shock_bucket_low` H 40, `laugh_b` L 16, `laugh_bucket` L 16, `oh_oh` H 40, `scream` L 6, `cower` L 6, `cry_in_hands` L 10, `blow_nose` H 32, `lovestruck` L 48, `reach_out_far` H 40, `hiccup` L 18, `cough_b` H 30, `cough_smoker` H 50, `spit` H 30, `touch_ears` H 40, `dust_off_hands` L 8, `cat_claw` H 40
+`shrug` H 28, `shrug_rod` H 28, `shrug_bucket` H 28, `shock` H 40, `shock_rod` H 40, `shock_bucket` H 40, `facepalm` H 44, `facepalm_l` H 44, `facepalm_rod` H 44, `laugh` L 16, `nope` L 20, `eureka` H 40, `caught` H 60, `despair` H 40, `shy` L 20, `smitten` L 32, `sneeze` H 30, `yip` H 24, `wipe_tear` H 30, `head_down_sad` L 80, `recoil_slow` H 40, `no_breath` H 34, `out_of_breath` H 40, `yawn_stretch` H 40, `shiver` L 6, `soaked` L 15, `evil` L 20, `vampire` H 50, `worship` L 40, `divine` L 60, `sit_up_shock` H 24, `shrug_low` H 28, `shrug_m` H 28, `shock_bucket_low` H 40, `laugh_b` L 16, `laugh_bucket` L 16, `oh_oh` H 40, `scream` L 6, `cower` L 6, `cry_in_hands` L 10, `blow_nose` H 32, `lovestruck` L 48, `reach_out_far` H 40, `hiccup` L 18, `cough_b` H 30, `cough_smoker` H 50, `spit` H 30, `touch_ears` H 40, `dust_off_hands` L 8, `cat_claw` H 40, `reach_out_far_l` H 40
 
 ### Greet and be friendly
 
