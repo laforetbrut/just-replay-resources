@@ -105,9 +105,11 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_fly_hover` | loop | 30 | 1.5 | Fight and power |
 | `af_flying_kick` | holds the last pose | 30 | 1.5 | Fight and power |
 | `af_fox_caught_back_down` | holds the last pose | 70 | 3.5 | On all fours |
+| `af_fox_petted` | loop | 20 | 1.0 | On all fours |
 | `af_fox_sad` | loop | 48 | 2.4 | On all fours |
 | `af_fox_stands_up` | holds the last pose | 100 | 5.0 | On all fours |
 | `af_fox_whimper` | holds the last pose | 44 | 2.2 | On all fours |
+| `af_fox_whimper_long` | holds the last pose | 68 | 3.4 | On all fours |
 | `af_freeze_run` | holds the last pose | 50 | 2.5 | Move |
 | `af_freeze_step` | holds the last pose | 40 | 2.0 | Move |
 | `af_glam_pose` | holds the last pose | 40 | 2.0 | Party and poses |
@@ -124,6 +126,7 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_hold_head_bucket` | holds the last pose | 40 | 2.0 | Work and props |
 | `af_hook_sit` | holds the last pose | 40 | 2.0 | Fishing |
 | `af_hug` | holds the last pose | 40 | 2.0 | Greet and be friendly |
+| `af_hug_ask` | holds the last pose | 44 | 2.2 | Greet and be friendly |
 | `af_hug_tight` | holds the last pose | 44 | 2.2 | Greet and be friendly |
 | `af_hunched` | loop | 32 | 1.6 | Stand and wait |
 | `af_idle` | loop | 60 | 3.0 | Stand and wait |
@@ -174,6 +177,7 @@ Every emote of `emotes/`, one file each (`af_<name>.json`). The id for `CUSTOM_E
 | `af_open_suitcase` | holds the last pose | 40 | 2.0 | Work and props |
 | `af_out_of_breath` | holds the last pose | 40 | 2.0 | React |
 | `af_pat_down` | loop | 20 | 1.0 | Greet and be friendly |
+| `af_pat_over` | loop | 20 | 1.0 | Greet and be friendly |
 | `af_pat_shoulder` | loop | 16 | 0.8 | Greet and be friendly |
 | `af_pat_shoulder_l` | loop | 16 | 0.8 | Greet and be friendly |
 | `af_pc_play` | loop | 16 | 0.8 | Work and props |

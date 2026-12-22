@@ -1,6 +1,6 @@
 # Ready emotes
 
-333 emotes in `emotes/` (files `af_<name>.json`, format `justreplay_emote` 1): short body animations for
+337 emotes in `emotes/` (files `af_<name>.json`, format `justreplay_emote` 1): short body animations for
 player actors. Each one is an emote of the mod, the same kind `save_emote` writes, so it plays with a
 `CUSTOM_EMOTE` action and can be opened in pose mode (`edit_emote`) and changed.
 
@@ -14,7 +14,7 @@ player actors. Each one is an emote of the mod, the same kind `save_emote` write
 3. `list_emotes {}` gives the ids. The id of a file is its name without `.json`: `af_talk_a`. It also gives the
    length in ticks and whether the emote loops or holds its last pose.
 
-Copy only what the film uses: 333 ids make a long answer. `list_emotes` shows the built-in `justreplay:` emotes too.
+Copy only what the film uses: 337 ids make a long answer. `list_emotes` shows the built-in `justreplay:` emotes too.
 
 ## Play one on an actor
 
@@ -72,7 +72,7 @@ A single beat of surprise, doubt, joy or shame; most hold their last pose.
 
 Hellos, thanks, gifts and small touches between two actors.
 
-`wave_big` L 12, `bow` H 40, `salute` H 40, `hug` H 40, `hand_on_heart` H 80, `welcome_wide` H 40, `thumbs_up` H 40, `finger_guns` L 20, `pat_shoulder` L 16, `pat_shoulder_l` L 16, `propose` H 54, `offer` H 54, `pet` L 18, `point_far` H 40, `disco_point` L 16, `clap` L 8, `wave_regal` L 28, `wave_exhausted` L 36, `hug_tight` H 44, `pat_down` L 20, `offer_bucket` H 40
+`wave_big` L 12, `bow` H 40, `salute` H 40, `hug` H 40, `hand_on_heart` H 80, `welcome_wide` H 40, `thumbs_up` H 40, `finger_guns` L 20, `pat_shoulder` L 16, `pat_shoulder_l` L 16, `propose` H 54, `offer` H 54, `pet` L 18, `point_far` H 40, `disco_point` L 16, `clap` L 8, `wave_regal` L 28, `wave_exhausted` L 36, `hug_tight` H 44, `pat_down` L 20, `offer_bucket` H 40, `hug_ask` H 44, `pat_over` L 20
 
 ### Sit and stand up
 
@@ -128,7 +128,7 @@ on the right. The `_bkt` ones keep a bucket in the hand.
 For somebody who plays an animal. `fox_stands_up` and `fox_caught_back_down` go from all fours to two legs and back; play `yip`,
 `crawl` and `all_fours` (above) between them.
 
-`fox_sad` L 48, `fox_whimper` H 44, `fox_stands_up` H 100, `fox_caught_back_down` H 70
+`fox_sad` L 48, `fox_whimper` H 44, `fox_stands_up` H 100, `fox_caught_back_down` H 70, `fox_whimper_long` H 68, `fox_petted` L 20
 
 ### Other
 
