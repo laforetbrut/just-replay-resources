@@ -25,7 +25,7 @@ exports). It follows the open Agent Skills format: `SKILL.md` (a short front mat
 - `references/directing.md`: shot sizes, rhythm, the 180 degree rule, light, humour, vertical video, tied to the tools.
 - `references/workflow.md`: the long form of each step, with the traps of each tool.
 - `references/troubleshooting.md`: the server's real error messages and what to do.
-- `references/emotes.md` and `emotes/`: 333 ready emotes (`af_*.json`) and a guide to load them and pick one by use.
+- `references/emotes.md` and `emotes/`: 337 ready emotes (`af_*.json`) and a guide to load them and pick one by use.
 - `references/recipes.md`: shorter recipes and the video format for each place it is seen.
 - `references/setup.md`: help to set the mod up, settings profiles and common problems.
 - `references/settings.md`: every setting of the mod, generated from its code.
@@ -83,7 +83,7 @@ transparent, exports). Il suit le format ouvert Agent Skills : `SKILL.md` (un co
   aux outils.
 - `references/workflow.md` : le détail de chaque étape, avec les pièges de chaque outil.
 - `references/troubleshooting.md` : les vrais messages d'erreur du serveur et quoi faire.
-- `references/emotes.md` et `emotes/` : 333 émotes prêtes (`af_*.json`) et un guide pour les charger et en choisir une
+- `references/emotes.md` et `emotes/` : 337 émotes prêtes (`af_*.json`) et un guide pour les charger et en choisir une
   selon l'usage.
 - `references/recipes.md` : des recettes plus courtes et le format vidéo selon l'endroit où elle sera vue.
 - `references/setup.md` : l'aide pour régler le mod, des profils de réglages et les problèmes courants.
