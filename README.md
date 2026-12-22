@@ -24,7 +24,8 @@ The skill follows the version of the mod: with another version, some tools may b
   tool list is cut into 13 files by theme, so an assistant reads one of them instead of everything.
 - A short directing guide (shot sizes, the 180 degree rule, rhythm, light, humour, vertical video) and a table of the
   errors the server really answers, with their fix.
-- 222 ready emotes (talk, listen, react, sit, fish, fight, fall, celebrate), with a guide to load and play them.
+- 333 ready emotes (talk, listen, react, sit, fish, fight, fall, celebrate), with a guide to load and play them. 111 of them
+  are new: two people on a bench, sadness and goodbyes, an actor on all fours, bottles and buckets in the hand.
 
 <p>
 <img src="images/example-7-trailer-sheet.jpg" width="49%" alt="A trailer of a build: four shots">
@@ -57,7 +58,7 @@ Never share the token found in `config/justreplay-client.json`.
 
 ## Emotes
 
-The skill folder holds 222 emotes in `skills/just-replay/emotes/`. Copy the ones you want into the `justreplay/emotes/`
+The skill folder holds 333 emotes in `skills/just-replay/emotes/`. Copy the ones you want into the `justreplay/emotes/`
 folder of your game directory: they show up at once in the emote list of every actor, and an assistant plays them with
 `CUSTOM_EMOTE` (see [the guide](skills/just-replay/references/emotes.md)). With Just Replay 1.4.7 no emote puts an arm through
 the head any more; the guide says which ones were checked.
@@ -101,8 +102,9 @@ La skill suit la version du mod : avec une autre version, certains outils peuven
   (150 Ko) est découpée en 13 fichiers par thème : l'assistant en lit un seul au lieu de tout.
 - Un court guide de réalisation (valeurs de plan, règle des 180 degrés, rythme, lumière, humour, vidéo verticale) et une
   table des erreurs que le serveur répond vraiment, avec leur solution.
-- 222 émotes prêtes (parler, écouter, réagir, s'asseoir, pêcher, se battre, tomber, faire la fête), avec un guide pour
-  les charger et les jouer.
+- 333 émotes prêtes (parler, écouter, réagir, s'asseoir, pêcher, se battre, tomber, faire la fête), avec un guide pour
+  les charger et les jouer. 111 d'entre elles sont nouvelles : deux personnes sur un banc, la tristesse et les adieux, un
+  acteur à quatre pattes, des bouteilles et des seaux en main.
 
 <p>
 <img src="images/example-7-trailer-sheet.jpg" width="49%" alt="Une bande-annonce de construction : quatre plans">
@@ -137,7 +139,7 @@ Ne partage jamais le jeton qui se trouve dans `config/justreplay-client.json`.
 
 ## Émotes
 
-Le dossier de la skill contient 222 émotes dans `skills/just-replay/emotes/`. Copie celles que tu veux dans le dossier
+Le dossier de la skill contient 333 émotes dans `skills/just-replay/emotes/`. Copie celles que tu veux dans le dossier
 `justreplay/emotes/` du dossier de ton jeu : elles apparaissent aussitôt dans la liste des émotes de chaque acteur, et un
 assistant les joue avec `CUSTOM_EMOTE` (voir [le guide](skills/just-replay/references/emotes.md)). Avec Just Replay 1.4.7, plus aucune
 émote ne passe un bras dans la tête ; le guide dit lesquelles ont été vérifiées.
