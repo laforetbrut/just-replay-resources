@@ -1,0 +1,1186 @@
+{
+ "justreplay_emote": 1,
+ "name": "af_cough_b",
+ "play": "HOLD",
+ "length": 30,
+ "loopStart": 0,
+ "source": "player",
+ "clip": {
+  "format": 1,
+  "name": "af_cough_b",
+  "source": "player",
+  "length": 30,
+  "layers": [
+   {
+    "id": "947251c8-79be-5b69-8012-376b09a75373",
+    "name": "Base",
+    "mode": "OVERRIDE",
+    "weight": 1.0,
+    "mute": false,
+    "solo": false,
+    "parts": [
+     {
+      "name": "right_leg",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": -86.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": -86.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       },
+       "ry": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 6.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 6.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       },
+       "rz": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 2.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 2.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "left_leg",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": -86.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": -86.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       },
+       "ry": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": -6.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": -6.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       },
+       "rz": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": -2.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": -2.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "right_lower_leg",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 84.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 84.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "left_lower_leg",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 84.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 84.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "root",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       },
+       "ry": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       },
+       "rz": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       },
+       "ty": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 2.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 2.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "waist",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 6.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 0.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 2,
+          "value": 26.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -0.66667,
+          "inY": -0.0,
+          "outX": 0.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 4,
+          "value": 18.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -0.66667,
+          "inY": -0.0,
+          "outX": 0.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 6,
+          "value": 28.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -0.66667,
+          "inY": -0.0,
+          "outX": 0.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 8,
+          "value": 16.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -0.66667,
+          "inY": -0.0,
+          "outX": 0.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 10,
+          "value": 30.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -0.66667,
+          "inY": -0.0,
+          "outX": 2.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 16,
+          "value": 12.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -2.0,
+          "inY": 0.85714,
+          "outX": 4.66667,
+          "outY": -2.0
+         },
+         {
+          "tick": 30,
+          "value": 6.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -4.66667,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "head",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 4.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 1.33333,
+          "outY": 0.0
+         },
+         {
+          "tick": 4,
+          "value": 8.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.33333,
+          "inY": -0.0,
+          "outX": 8.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 4.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -8.66667,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "right_arm",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": -26.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": -26.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       },
+       "ry": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": -12.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": -12.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       },
+       "rz": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 6.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 6.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "right_forearm",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": -42.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": -42.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "right_hand",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 10.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -10.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "left_arm",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": -34.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 0.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 2,
+          "value": -90.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -0.66667,
+          "inY": -0.0,
+          "outX": 4.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 16,
+          "value": -50.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -4.66667,
+          "inY": -5.33333,
+          "outX": 4.66667,
+          "outY": 5.33333
+         },
+         {
+          "tick": 30,
+          "value": -34.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -4.66667,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       },
+       "ry": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 8.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 0.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 2,
+          "value": 30.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -0.66667,
+          "inY": -0.0,
+          "outX": 4.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 16,
+          "value": 14.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -4.66667,
+          "inY": 2.0,
+          "outX": 4.66667,
+          "outY": -2.0
+         },
+         {
+          "tick": 30,
+          "value": 8.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -4.66667,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       },
+       "rz": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": -6.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 0.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 2,
+          "value": -6.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -0.66667,
+          "inY": -0.0,
+          "outX": 9.33333,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": -6.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -9.33333,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "left_forearm",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": -58.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 3,
+          "value": -92.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 4.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 17,
+          "value": -60.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -4.66667,
+          "inY": -0.71795,
+          "outX": 4.33333,
+          "outY": 0.66667
+         },
+         {
+          "tick": 30,
+          "value": -58.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -4.33333,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "neck",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 3,
+          "value": 14.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 0.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 5,
+          "value": 6.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -0.66667,
+          "inY": -0.0,
+          "outX": 0.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 7,
+          "value": 16.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -0.66667,
+          "inY": -0.0,
+          "outX": 0.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 9,
+          "value": 4.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -0.66667,
+          "inY": -0.0,
+          "outX": 0.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 11,
+          "value": 18.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -0.66667,
+          "inY": -0.0,
+          "outX": 2.0,
+          "outY": 0.0
+         },
+         {
+          "tick": 17,
+          "value": 2.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -2.0,
+          "inY": -0.0,
+          "outX": 4.33333,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 2.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -4.33333,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "00474426-b898-56b5-820c-7ed956d65198",
+    "name": "Breath",
+    "mode": "ADD",
+    "weight": 1.0,
+    "mute": false,
+    "solo": false,
+    "parts": [
+     {
+      "name": "right_shoulder",
+      "channels": {
+       "rz": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 4.33333,
+          "outY": 0.0
+         },
+         {
+          "tick": 13,
+          "value": 2.4,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -4.33333,
+          "inY": -0.0,
+          "outX": 5.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -5.66667,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "left_shoulder",
+      "channels": {
+       "rz": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 4.33333,
+          "outY": 0.0
+         },
+         {
+          "tick": 13,
+          "value": -2.4,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -4.33333,
+          "inY": -0.0,
+          "outX": 5.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -5.66667,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "lower_torso",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 4.33333,
+          "outY": 0.0
+         },
+         {
+          "tick": 13,
+          "value": -1.3,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -4.33333,
+          "inY": -0.0,
+          "outX": 5.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -5.66667,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "neck",
+      "channels": {
+       "rx": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 4.33333,
+          "outY": 0.0
+         },
+         {
+          "tick": 13,
+          "value": 1.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -4.33333,
+          "inY": -0.0,
+          "outX": 5.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -5.66667,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "right_arm",
+      "channels": {
+       "rz": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 4.33333,
+          "outY": 0.0
+         },
+         {
+          "tick": 13,
+          "value": 1.1,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -4.33333,
+          "inY": -0.0,
+          "outX": 5.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -5.66667,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "left_arm",
+      "channels": {
+       "rz": {
+        "keys": [
+         {
+          "tick": 0,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -1.0,
+          "inY": -0.0,
+          "outX": 4.33333,
+          "outY": 0.0
+         },
+         {
+          "tick": 13,
+          "value": -1.1,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -4.33333,
+          "inY": -0.0,
+          "outX": 5.66667,
+          "outY": 0.0
+         },
+         {
+          "tick": 30,
+          "value": 0.0,
+          "interp": "BEZIER",
+          "handleIn": "AUTO_CLAMPED",
+          "handleOut": "AUTO_CLAMPED",
+          "inX": -5.66667,
+          "inY": -0.0,
+          "outX": 1.0,
+          "outY": 0.0
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
