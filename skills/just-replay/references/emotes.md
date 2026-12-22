@@ -1,6 +1,6 @@
 # Ready emotes
 
-338 emotes in `emotes/` (files `af_<name>.json`, format `justreplay_emote` 1): short body animations for
+357 emotes in `emotes/` (files `af_<name>.json`, format `justreplay_emote` 1): short body animations for
 player actors. Each one is an emote of the mod, the same kind `save_emote` writes, so it plays with a
 `CUSTOM_EMOTE` action and can be opened in pose mode (`edit_emote`) and changed.
 
@@ -14,7 +14,7 @@ player actors. Each one is an emote of the mod, the same kind `save_emote` write
 3. `list_emotes {}` gives the ids. The id of a file is its name without `.json`: `af_talk_a`. It also gives the
    length in ticks and whether the emote loops or holds its last pose.
 
-Copy only what the film uses: 338 ids make a long answer. `list_emotes` shows the built-in `justreplay:` emotes too.
+Copy only what the film uses: 357 ids make a long answer. `list_emotes` shows the built-in `justreplay:` emotes too.
 
 ## Play one on an actor
 
@@ -48,13 +48,13 @@ at the side, `_m` is the mirrored gesture. Every file name starts with `af_`.
 
 Standing, looping. Pair with a voice clip or `talk_*` subtitles; vary the emote between lines so nobody repeats one gesture.
 
-`talk_a` L 50, `talk_a_rod` L 50, `talk_a_bucket` L 50, `talk_b` L 46, `talk_hold` L 50, `talk_l` L 50, `talk_ticket` L 50, `tell_a` L 60, `tell_a_rod` L 60, `tell_a_bucket` L 60, `tell_old` L 30, `mic` L 50, `presenter` H 40, `present_left` H 40, `present_items` H 60, `rant_arms` L 16, `rant_point` L 10, `shout_cupped` L 24, `proud_shout` L 14, `count` L 20, `whistle` H 24, `talk_a_low` L 50, `talk_a_m` L 50, `talk_b_low` L 46, `talk_b_m` L 46, `drunk_talk` L 32, `smoke_talk` H 40, `whisper` H 40, `lean_in` H 40, `read_letter` H 40, `toolbox_raise` H 40
+`talk_a` L 50, `talk_a_rod` L 50, `talk_a_bucket` L 50, `talk_b` L 46, `talk_hold` L 50, `talk_l` L 50, `talk_ticket` L 50, `tell_a` L 60, `tell_a_rod` L 60, `tell_a_bucket` L 60, `tell_old` L 30, `mic` L 50, `presenter` H 40, `present_left` H 40, `present_items` H 60, `rant_arms` L 16, `rant_point` L 10, `shout_cupped` L 24, `proud_shout` L 14, `count` L 20, `whistle` H 24, `talk_a_low` L 50, `talk_a_m` L 50, `talk_b_low` L 46, `talk_b_m` L 46, `drunk_talk` L 32, `smoke_talk` H 40, `whisper` H 40, `lean_in` H 40, `read_letter` H 40, `toolbox_raise` H 40, `kneel_show_sample` H 60, `rant_point_low` L 14
 
 ### Listen and look
 
 Quiet loops and holds for the person who is not speaking. `listen` is for a seated actor, `listen_stand` for a standing one.
 
-`listen` L 40, `listen_l` L 80, `listen_r` L 80, `look_around_hold` L 48, `slow_look` H 130, `look_down` H 60, `binoculars` H 40, `lookout` H 80, `peek` L 60, `listen_stand` L 64, `look_watch` H 40, `window_peer` L 40, `nod_grave` H 40
+`listen` L 40, `listen_l` L 80, `listen_r` L 80, `look_around_hold` L 48, `slow_look` H 130, `look_down` H 60, `binoculars` H 40, `lookout` H 80, `peek` L 60, `listen_stand` L 64, `look_watch` H 40, `window_peer` L 40, `nod_grave` H 40, `squint_at` H 60, `sit_look_behind_r` H 40, `sit_look_behind_l` H 40
 
 ### Stand and wait
 
@@ -66,13 +66,13 @@ Idle bodies for the background and the moments between lines.
 
 A single beat of surprise, doubt, joy or shame; most hold their last pose.
 
-`shrug` H 28, `shrug_rod` H 28, `shrug_bucket` H 28, `shock` H 40, `shock_rod` H 40, `shock_bucket` H 40, `facepalm` H 44, `facepalm_l` H 44, `facepalm_rod` H 44, `laugh` L 16, `nope` L 20, `eureka` H 40, `caught` H 60, `despair` H 40, `shy` L 20, `smitten` L 32, `sneeze` H 30, `yip` H 24, `wipe_tear` H 30, `head_down_sad` L 80, `recoil_slow` H 40, `no_breath` H 34, `out_of_breath` H 40, `yawn_stretch` H 40, `shiver` L 6, `soaked` L 15, `evil` L 20, `vampire` H 50, `worship` L 40, `divine` L 60, `sit_up_shock` H 24, `shrug_low` H 28, `shrug_m` H 28, `shock_bucket_low` H 40, `laugh_b` L 16, `laugh_bucket` L 16, `oh_oh` H 40, `scream` L 6, `cower` L 6, `cry_in_hands` L 10, `blow_nose` H 32, `lovestruck` L 48, `reach_out_far` H 40, `hiccup` L 18, `cough_b` H 30, `cough_smoker` H 50, `spit` H 30, `touch_ears` H 40, `dust_off_hands` L 8, `cat_claw` H 40, `reach_out_far_l` H 40
+`shrug` H 28, `shrug_rod` H 28, `shrug_bucket` H 28, `shock` H 40, `shock_rod` H 40, `shock_bucket` H 40, `facepalm` H 44, `facepalm_l` H 44, `facepalm_rod` H 44, `laugh` L 16, `nope` L 20, `eureka` H 40, `caught` H 60, `despair` H 40, `shy` L 20, `smitten` L 32, `sneeze` H 30, `yip` H 24, `wipe_tear` H 30, `head_down_sad` L 80, `recoil_slow` H 40, `no_breath` H 34, `out_of_breath` H 40, `yawn_stretch` H 40, `shiver` L 6, `soaked` L 15, `evil` L 20, `vampire` H 50, `worship` L 40, `divine` L 60, `sit_up_shock` H 24, `shrug_low` H 28, `shrug_m` H 28, `shock_bucket_low` H 40, `laugh_b` L 16, `laugh_bucket` L 16, `oh_oh` H 40, `scream` L 6, `cower` L 6, `cry_in_hands` L 10, `blow_nose` H 32, `lovestruck` L 48, `reach_out_far` H 40, `hiccup` L 18, `cough_b` H 30, `cough_smoker` H 50, `spit` H 30, `touch_ears` H 40, `dust_off_hands` L 8, `cat_claw` H 40, `reach_out_far_l` H 40, `panting` L 14
 
 ### Greet and be friendly
 
 Hellos, thanks, gifts and small touches between two actors.
 
-`wave_big` L 12, `bow` H 40, `salute` H 40, `hug` H 40, `hand_on_heart` H 80, `welcome_wide` H 40, `thumbs_up` H 40, `finger_guns` L 20, `pat_shoulder` L 16, `pat_shoulder_l` L 16, `propose` H 54, `offer` H 54, `pet` L 18, `point_far` H 40, `disco_point` L 16, `clap` L 8, `wave_regal` L 28, `wave_exhausted` L 36, `hug_tight` H 44, `pat_down` L 20, `offer_bucket` H 40, `hug_ask` H 44, `pat_over` L 20
+`wave_big` L 12, `bow` H 40, `salute` H 40, `hug` H 40, `hand_on_heart` H 80, `welcome_wide` H 40, `thumbs_up` H 40, `finger_guns` L 20, `pat_shoulder` L 16, `pat_shoulder_l` L 16, `propose` H 54, `offer` H 54, `pet` L 18, `point_far` H 40, `disco_point` L 16, `clap` L 8, `wave_regal` L 28, `wave_exhausted` L 36, `hug_tight` H 44, `pat_down` L 20, `offer_bucket` H 40, `hug_ask` H 44, `pat_over` L 20, `greet_politely` H 60, `hold_back_by_arm` H 60
 
 ### Sit and stand up
 
@@ -90,7 +90,7 @@ Made for an actor with a fishing rod in the main hand (`edit_actor {"mainHand": 
 
 Loops that swing the legs in place. The feet do not follow a path: use them on a slow walker, or let `walk_actor` carry the actor and accept a little sliding.
 
-`walk` L 20, `walk_back` L 24, `run` L 12, `run_back` L 14, `run_love` L 14, `run_panic` L 10, `run_sword` L 12, `stroll` L 28, `march` L 24, `tiptoe` L 36, `tiptoe_item` L 36, `freeze_run` H 50, `freeze_step` H 40, `crawl` L 12, `all_fours` L 40, `tread_point` L 20, `tread_water` L 20, `carpet_surf` L 24, `back_off` L 16, `run_carry` L 12
+`walk` L 20, `walk_back` L 24, `run` L 12, `run_back` L 14, `run_love` L 14, `run_panic` L 10, `run_sword` L 12, `stroll` L 28, `march` L 24, `tiptoe` L 36, `tiptoe_item` L 36, `freeze_run` H 50, `freeze_step` H 40, `crawl` L 12, `all_fours` L 40, `tread_point` L 20, `tread_water` L 20, `carpet_surf` L 24, `back_off` L 16, `run_carry` L 12, `vault_over` H 18, `run_look_back` L 12, `wade_run` L 14, `tube_slide_scream` L 12, `tube_slide_complain` L 24, `tube_slide_relaxed` L 40
 
 ### Fight and power
 
@@ -102,7 +102,7 @@ Blows, guards, dodges and energy beams. Time the hit to the swing, not to the st
 
 Ends of a fight and accidents. Lying poses turn the body at the feet: check a frame and lower the actor if it floats.
 
-`fall_back_ko` H 40, `ko_lying` L 60, `topple` H 40, `splatted` H 70, `sky_tumble` L 12, `fly_flop` H 40, `flop` L 10, `land_hard` H 16, `dive` H 40, `head_bang_lying` L 12, `stare_lying` H 40, `asleep` L 48, `bonk` H 40, `zapped` L 4, `goo_shake` L 6
+`fall_back_ko` H 40, `ko_lying` L 60, `topple` H 40, `splatted` H 70, `sky_tumble` L 12, `fly_flop` H 40, `flop` L 10, `land_hard` H 16, `dive` H 40, `head_bang_lying` L 12, `stare_lying` H 40, `asleep` L 48, `bonk` H 40, `zapped` L 4, `goo_shake` L 6, `trapdoor_drop` H 20, `cling_to_edge` L 14, `cling_and_slip` H 24, `drop_flat_back` H 40
 
 ### Party and poses
 
@@ -128,7 +128,7 @@ on the right. The `_bkt` ones keep a bucket in the hand.
 For somebody who plays an animal. `fox_stands_up` and `fox_caught_back_down` go from all fours to two legs and back; play `yip`,
 `crawl` and `all_fours` (above) between them.
 
-`fox_sad` L 48, `fox_whimper` H 44, `fox_stands_up` H 100, `fox_caught_back_down` H 70, `fox_whimper_long` H 68, `fox_petted` L 20
+`fox_sad` L 48, `fox_whimper` H 44, `fox_stands_up` H 100, `fox_caught_back_down` H 70, `fox_whimper_long` H 68, `fox_petted` L 20, `scratch_ground` L 12
 
 ### Other
 
