@@ -46,7 +46,7 @@ First switch the MCP server on in the game and connect your assistant to it: see
   files of `references/` when it asks for them.
 
 Copy the folder of the release that matches your mod version: the tool list follows the mod. This one is made for
-**Just Replay 1.4.7**.
+**Just Replay 1.4.8**.
 
 ### Emotes
 
@@ -55,12 +55,13 @@ reads them at once; `list_emotes` shows their ids (the file name without `.json`
 `CUSTOM_EMOTE` action. [references/emotes.md](references/emotes.md) says which to use for talking, listening, reacting,
 sitting, fighting or celebrating, and says which ones were checked against arms through the head.
 
-### What changed since 1.4.6
+### What changed since 1.4.7
 
-Tools and settings for 1.4.7 (152 tools: `edit_face`, `list_expressions`, `save_expression`, `delete_expression`, the
-real collision boxes of `get_block`, any picture size up to 4096, a memory gauge in `get_state`), the 3D eyebrows and
-expressions, the arm guard, the audio settings, nine examples played in the game, the directing guide, the
-troubleshooting table, and a tool reference cut by theme.
+Tools and settings for 1.4.8 (153 tools, 98 settings). New: `find_highlights`, quick previews, the choice of the video
+encoder and of HEVC or AV1, and where the time of an export goes (`timings`). The advice that worked around faults of
+1.4.7 is gone, because the mod fixed them: bullet time in exports, the end of the film, the photo scene, `check_film`
+after the film, the same camera asked twice. The setup guide names the screens as 1.4.8 shows them. The examples were
+played on 1.4.7 and adapted, not played again.
 
 ---
 
@@ -106,7 +107,7 @@ Allume d'abord le serveur MCP dans le jeu et branche ton assistant dessus : voir
   `references/` quand il les demande.
 
 Prends le dossier de la version qui correspond à ton mod : la liste des outils suit le mod. Celui-ci est fait pour
-**Just Replay 1.4.7**.
+**Just Replay 1.4.8**.
 
 ### Émotes
 
@@ -115,10 +116,10 @@ jeu les lit aussitôt ; `list_emotes` donne leurs identifiants (le nom du fichie
 avec une action `CUSTOM_EMOTE`. [references/emotes.md](references/emotes.md) dit laquelle prendre pour parler, écouter,
 réagir, s'asseoir, se battre ou faire la fête, et dit lesquelles ont été vérifiées contre les bras dans la tête.
 
-### Ce qui change depuis la 1.4.6
+### Ce qui change depuis la 1.4.7
 
-Outils et réglages pour la 1.4.7 (152 outils : `edit_face`, `list_expressions`, `save_expression`,
-`delete_expression`, les vraies boîtes de collision de `get_block`, des images de toute taille jusqu'à 4096, une jauge
-mémoire dans `get_state`), les sourcils 3D et les expressions, la garde contre les bras dans la tête, les réglages
-audio, neuf exemples joués dans le jeu, le guide de réalisation, la table de dépannage et une référence des outils
-découpée par thème.
+Outils et réglages pour la 1.4.8 (153 outils, 98 réglages). Nouveau : `find_highlights`, les aperçus rapides, le choix de
+l'encodeur vidéo et du HEVC ou de l'AV1, et le détail du temps d'un export (`timings`). Les conseils qui contournaient des
+défauts de la 1.4.7 sont partis, car le mod les a corrigés : bullet time à l'export, fin du film, scène photo, `check_film`
+après le film, même caméra demandée deux fois. Le guide de réglage nomme les écrans comme la 1.4.8 les montre. Les exemples
+ont été joués sur la 1.4.7 puis adaptés, pas rejoués.

@@ -10,7 +10,7 @@ Tools here: `get_photo`, `photo_setup`, `photo_render`, `list_photo_presets`, `s
 
 *reads only*
 
-The photo scene of the open replay: subjects, camera (eye position, yaw, pitch, roll, focal length and the field of view it gives), format and picture size, background, light rig, effects, output, the subjects that can be chosen (actors and recorded entities nearby), the saved presets and how the last render went.
+The photo scene of the open replay: whether the game shows it now (open), subjects, camera (eye position, yaw, pitch, roll, focal length and the field of view it gives), format and picture size, background, light rig, effects, output, the subjects that can be chosen (actors and recorded entities nearby), the saved presets and how the last render went.
 
 No arguments.
 
@@ -18,10 +18,11 @@ No arguments.
 
 *changes things (refused when `readOnly` is on)*
 
-Changes the photo scene; fields left out keep their value. subjects replaces the list (actor:<id> or a UUID, as get_photo lists them); onlySubjects hides every other entity. Camera: position (eye) with yaw, pitch, roll and focal (mm), or frame=true to frame the subjects from the current angles; orbitYaw/orbitPitch turn around them, dolly moves closer (below 1) or away. Format LANDSCAPE|PORTRAIT|SQUARE|FOUR_FIVE|THUMBNAIL|UHD|CUSTOM (CUSTOM uses width and height), scale multiplies it. background TRANSPARENT keeps real alpha; SOLID and GRADIENT use color and color2; hideSet hides the blocks behind them; WORLD is a normal frame. Shows the scene in the game at once.
+Changes the photo scene; fields left out keep their value. subjects replaces the list (actor:<id> or a UUID, as get_photo lists them); onlySubjects hides every other entity. Camera: position (eye) with yaw, pitch, roll and focal (mm), or frame=true to frame the subjects from the current angles; orbitYaw/orbitPitch turn around them, dolly moves closer (below 1) or away. Format LANDSCAPE|PORTRAIT|SQUARE|FOUR_FIVE|THUMBNAIL|UHD|CUSTOM (CUSTOM uses width and height), scale multiplies it. background TRANSPARENT keeps real alpha; SOLID and GRADIENT use color and color2; hideSet hides the blocks behind them; WORLD is a normal frame. Shows the scene in the game at once, until open=false leaves it (the scene is kept). The film's frames and exports never show it.
 
 | Argument | Type | Limits | Description |
 |---|---|---|---|
+| `open` | boolean | default `true` | False, given alone, leaves the photo scene: the game shows the film again. |
 | `subjects` | array of string | 0 to 32 items | Subjects of the picture. |
 | `onlySubjects` | boolean |  | Hide every entity that is not a subject. |
 | `position` | array of number | 3 to 3 items | Eye position of the camera. |

@@ -16,7 +16,7 @@ Lists, adds, changes or removes a projected light (a SPOT_LIGHT scene effect): a
 |---|---|---|---|
 | `action` | one of `list`, `add`, `update`, `remove`, `set_key`, `remove_key` | required | list, add, update, remove, set_key or remove_key. |
 | `fx` | string |  | Id or exact name of the light (all actions but list and add). |
-| `name` | string |  | Name shown in the Scene FX tab. |
+| `name` | string |  | Name shown in the Particles and lights tab. |
 | `enabled` | boolean |  | Turns the effect on. |
 | `start` | integer | 0 to 100000000 | First tick of the effect. |
 | `end` | integer | 1 to 100000000 | Last tick of the effect. |
@@ -66,7 +66,7 @@ Lists, adds, changes or removes a scene effect, or sets and removes keyframes of
 | `action` | one of `list`, `add`, `update`, `remove`, `set_key`, `remove_key` | required | list, add, update, remove, set_key or remove_key. |
 | `fx` | string |  | Id or exact name of the effect (all actions but list and add). |
 | `type` | one of `PARTICLES`, `PARTICLE_TEXT`, `LIGHT`, `SPOT_LIGHT`, `ORBIT`, `SHOCKWAVE`, `COLLAPSE` |  | add: the kind of effect. |
-| `name` | string |  | Name shown in the Scene FX tab. |
+| `name` | string |  | Name shown in the Particles and lights tab. |
 | `enabled` | boolean |  | Turns the effect on. |
 | `start` | integer | 0 to 100000000 | First tick of the effect. |
 | `end` | integer | 1 to 100000000 | Last tick of the effect. |
@@ -142,7 +142,7 @@ Switches the whole effect chain on or off (filters, transitions and fades) and s
 
 *changes things (refused when `readOnly` is on)*
 
-Sets the time of day, moon, weather, fog, night vision and particles shown over the recording (RECORDED keeps what was recorded), or keyframes the time, rain or thunder (set_key, remove_key, clear_keys). A time keyframe fixes the time, as the World tab does.
+Sets the time of day, moon, weather, fog, night vision and particles shown over the recording (RECORDED keeps what was recorded), or keyframes the time, rain or thunder (set_key, remove_key, clear_keys). A time keyframe fixes the time, as the Weather and time tab does.
 
 | Argument | Type | Limits | Description |
 |---|---|---|---|

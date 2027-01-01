@@ -1,7 +1,8 @@
 # Complete examples
 
 Nine films and pictures, from the simplest to the richest, each one played in the game with Just Replay 1.4.7 and
-checked in pictures. Each gives the goal, the calls in order with their arguments (JSON), the checks to run before the
+checked in pictures, then brought in line with what 1.4.8 changed (not played again on 1.4.8).
+Each gives the goal, the calls in order with their arguments (JSON), the checks to run before the
 export and the result to expect. Numbers are examples: take positions from the replay (`get_entity`, `ground_height`),
 ticks from its length (`get_state`) and names from `list_files`, `list_emotes` and the answers of the tools. `T` is
 the first tick of the scene. Ticks are 20 a second. The coordinates are samples from one test replay: stand actors and cameras where `ground_height {"x": .., "z": ..,
@@ -24,7 +25,8 @@ Rules that hold in every example (details in `SKILL.md`, "Quality rules"):
 
 - Look at pictures before you export: `render_frames` at the start, middle and end of each shot.
 - `check_film` must come back clean, or you can say what is left and why. `check_camera_path` reads keyframes only.
-- Export a draft at `HD_720` first when the film is longer than 10 seconds, then the real one.
+- Export a draft first when the film is longer than 10 seconds (`start_export` with `"preview": true`, a file whose name
+  ends with `_preview`), then the real one.
 - Ready emotes (`af_*`) must be copied into `justreplay/emotes/` first: `emotes.md`.
 - Skins: `list_files {"kind": "skins"}` names what exists; the examples use `alex.png`, `steve.png`, `ari.png`,
   `kai.png`, `zuri.png`, `noor.png`.
@@ -101,8 +103,8 @@ Lines: Alex "Did you see that?" (T+20 to T+80), Steve "I saw nothing." (T+90 to 
    the clip past 1.15x. (Not run in the test: no service on the test machine.)
 6. Cameras: `standard_shots {"subjects": ["Alex", "Steve"], "from": T, "to": T+280, "tick": T+40, "shots": ["wide",
    "single_a", "single_b"], "side": "left", "focus": true}` places the three cameras on one side of the line between
-   them (the 180 degree rule) and cuts the range into three equal shots. Ask for each camera type once: asking for
-   `single_a` twice gives only one. Read the answer: `ruleKept` true, `crossings` empty. The wide is about 7 blocks
+   them (the 180 degree rule) and cuts the range into three equal shots. A type given twice gets a second
+   shot on the same camera. Read the answer: `ruleKept` true, `crossings` empty. The wide is about 7 blocks
    away and the singles about 2.5 from their person: tight, that is the point of a close-up.
 7. Retime and repeat shots with the storyboard (`edit_shots`, cameras by name, ranges follow each other):
    `batch {"calls": [
@@ -169,8 +171,8 @@ Timeline from `T`: guard 0 to 56; first slash 58; dodge 56 to 100; uppercut 100;
    `{"tick": T+124, "speed": 0.25, "ramp": true}`, `{"tick": T+140, "speed": 1}` (each one a `set_key`). Keep the game
    sounds from dropping too low: `edit_speed {"action": "set_sounds", "soundMin": 0.6, "soundMax": 1.2}`.
 6. A freeze on the hit: `edit_speed {"action": "add_freeze", "tick": T+106, "seconds": 1}` holds the picture for a
-   second. `orbit` and `push` ask the camera to turn around its target while it holds (bullet time), but in 1.4.7
-   exports the camera did not move in the test: look at the draft, and keep the plain freeze when nothing moves.
+   second. Add `"orbit": 150, "push": 1` for bullet time: the camera turns 150 degrees around its target and moves one
+   block closer while it holds. Look at the draft: nothing may stand on its way.
 7. Effects, on the ground surface: `edit_scene_fx {"action": "add", "type": "SHOCKWAVE", "x": 4.5, "y": -60, "z": -27.5,
    "start": T+108, "end": T+130}`; `edit_scene_fx {"action": "add", "type": "PARTICLES", "particle": "minecraft:crit",
    "shape": "SPHERE", "x": 4.5, "y": -58.5, "z": -27.5, "start": T+108, "end": T+122, "values": {"rate": 30, "radius":
@@ -180,7 +182,7 @@ Timeline from `T`: guard 0 to 56; first slash 58; dodge 56 to 100; uppercut 100;
    T+80, T+104, T+118, T+135, T+170], "effects": "none"}`. Particles are drawn only while the replay plays: judge them
    on a draft. Look for the sword crossing a head, the knight inside the raider, the raider cut by the frame edge.
 9. `start_export {"name": "duel", "resolution": "FULL_HD_1080", "fps": 60, "motionBlur": 0.4, "blurSamples": 4}`
-   (the cut track is the range). A draft first at `HD_720`, 30 fps. The file name carries the replay range
+   (the cut track is the range). A draft first, with `"preview": true`. The file name carries the replay range
    (`duel_00m00s-00m09s`), the film itself is longer (about 14.7 s here with the slow motion and the freeze).
 
 **Expected:** guard, a slash that misses, a dodge, the uppercut at slow speed, a one second hold on the impact with a
@@ -189,7 +191,8 @@ shockwave and a flash, the raider on the ground.
 ## 4. A posed photo
 
 **Goal:** a picture of one character in a hero pose, on a gradient background, with studio lights. PNG, 16:9 (use
-`SQUARE` or `FOUR_FIVE` for a social post). Do the photos after the film: the photo scene stays shown (see
+`SQUARE` or `FOUR_FIVE` for a social post). When the picture is written,
+`photo_setup {"open": false}` gives the person the film back (see
 `workflow.md`, "Photo mode").
 
 1. Copy `af_pose_hero.json` (a hold of 40 ticks).
@@ -234,10 +237,9 @@ title on the last bar. 16:9, 60 fps, sound at -14 LUFS.
    without changing its aim, so a long slide loses the dancers) and `DOLLY_ZOOM`, all on the same subject. The answer
    gives each camera's name (`Camera 2`...).
 5. Cut on the beat: `cut_on_beats {"cameras": ["Camera 2", "Camera 3", "Camera 4", "Camera 5"], "from": T, "to":
-   T+400, "every": 4, "blend": 0, "transitionPreset": "cut"}`: first beat on the first camera, a cut every four
-   beats, and one more cut at `to`. Take that last one off and close the track: `edit_cut {"action": "remove", "tick":
-   T+400}`, `edit_cut {"action": "end", "tick": T+400}`, and read `trackEnd` in the answer: if it is not T+400 the
-   export will run to the end of the replay.
+   T+400, "every": 4, "blend": 0, "transitionPreset": "cut"}`: first beat on the first camera, then a cut every four
+   beats. Close the track: `edit_cut {"action": "end", "tick": T+400}` also takes off any cut from there on
+   (`removedCuts`). Read `trackEnd` in the answer: it must be T+400.
 6. The drop (the downbeat after the build, say tick D): slow motion that comes back on the beat: `edit_speed
    {"action": "slowmo_on_beat", "from": D, "to": D+80, "speed": 0.4, "toSpeed": 1, "every": 4, "lead": 8}`. Cut to a
    close camera at D if you like.
@@ -327,7 +329,7 @@ Alex "...A rare potato." T+230 to T+285, Alex's facepalm and Steve's laugh from 
    `shocked|80|1.3`, `af_talk_a` T+230 (55), `af_facepalm` T+288 (60); Steve `af_listen` T+20 (85) with `EXPRESSION`
    `skeptical|90|1` at T+60, `af_shrug` T+105 (50), `af_listen` T+150 (140), `af_laugh` T+290 (50) with `EXPRESSION`
    `happy|50|1` (an `EXPRESSION` action needs no `duration`: the ticks are in `param`). With `"state": true` at the end of
-   the batch, `problems` must be empty. `check_film` may list the hidden recorder (the player's name) overlapping someone: ignore it.
+   the batch, `problems` must be empty.
 3. Cameras: `standard_shots {"subjects": ["Alex", "Steve"], "from": T, "to": T+330, "tick": T+40, "shots": ["wide",
    "single_a", "single_b"], "side": "left", "focus": true}`, then the storyboard of example 2 with these ranges: wide
    T to T+20, Alex T+20 to T+80, Steve T+80 to T+155, Alex again T+155 to T+295 (the whole reaction in one shot: do not
@@ -358,8 +360,8 @@ her and ends on her face as she turns and waves. One PATH camera, no cut.
    then T+60 `(9, -58.8, -1)` fov 55, T+120 `(18, -59, 3)` fov 50, T+200 `(14.5, -58.7, 5.4)` fov 42. The size
    of the shot goes from wide to close by distance and field of view together, never by a cut.
 4. `edit_cut {"action": "add", "tick": T, "camera": "Sequence"}`, `edit_cut {"action": "end", "tick": T+200}`.
-5. Checks: `check_camera_path {"camera": "project"}` (this one has keyframes) must be `clear`. `check_film` samples to
-   the end of the replay: read only the issues before T+200. `render_frames` at T+5, T+45, T+85, T+120, T+160, T+198:
+5. Checks: `check_camera_path {"camera": "project"}` (this one has keyframes) must be `clear`. `check_film {}` too.
+   `render_frames` at T+5, T+45, T+85, T+120, T+160, T+198:
    she is in frame in all of them, the horizon stays level, the last frame is a medium close-up of her face with the
    wall behind her, not inside it.
 6. Draft then final export of T to T+200.

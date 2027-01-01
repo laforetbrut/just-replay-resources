@@ -17,7 +17,7 @@ Adds, changes or removes a text or picture overlay placed in the world (at a pos
 | `action` | one of `add`, `update`, `remove`, `set_key`, `remove_key` | required | add, update, remove, set_key or remove_key. |
 | `overlay` | string |  | Id or exact name of the overlay (all actions but add). |
 | `type` | one of `TEXT`, `IMAGE` |  | add: TEXT (default) or IMAGE. |
-| `name` | string |  | Name shown in the Overlays tab. |
+| `name` | string |  | Name shown in the Texts and images tab. |
 | `visible` | boolean |  | Shows the overlay. |
 | `anchor` | one of `POSITION`, `BLOCK`, `ENTITY`, `SCREEN` |  | POSITION (x, y, z), BLOCK (a face of 'block') or ENTITY (follows 'entity'). |
 | `face` | one of `DOWN`, `UP`, `NORTH`, `SOUTH`, `WEST`, `EAST` |  | BLOCK: the face of the block it lies on. |
@@ -124,7 +124,7 @@ Changes an object through the transform tool's rules. set_transform: x, y, z, ya
 
 *reads only*
 
-The compositions of the Edit and effects tab: id, name, size, length, which one draws over the film (filmComposition), and each layer from the top of the stack down with its type, time span, transform, values and effects.
+The compositions of the Layers tab: id, name, size, length, which one draws over the film (filmComposition), and each layer from the top of the stack down with its type, time span, transform, values and effects.
 
 | Argument | Type | Limits | Description |
 |---|---|---|---|

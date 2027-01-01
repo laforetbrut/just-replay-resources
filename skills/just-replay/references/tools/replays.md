@@ -110,7 +110,7 @@ Runs up to 50 tool calls in one request, in the order given, and returns one res
 
 *changes things (refused when `readOnly` is on)*
 
-Switches what the editor draws over the replay and what the replay shows: showPath (camera paths and gizmos, with their collision warnings), showMarkers (markers in the world) and projectHidesRecorder (the recording player is not drawn, on in projects made since 1.4.3), saved in the project and undoable; hideRecorder hides the recording player for this session only, without changing the project (scene jobs hide it by default). Only the two recorder switches show in video frames.
+Switches what the editor draws over the replay and what the replay shows: showPath (camera paths and gizmos, with their collision warnings), showMarkers (markers in the world) and projectHidesRecorder (the recording player is not drawn; projects of 1.4.3 to 1.4.7 start with it on), saved in the project and undoable; hideRecorder hides the recording player for this session only, without changing the project (scene jobs hide it by default). Only the two recorder switches show in video frames.
 
 | Argument | Type | Limits | Description |
 |---|---|---|---|

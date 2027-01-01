@@ -10,14 +10,16 @@ to use a mod.
 
 | Skill | What it does | Made for | Download |
 |---|---|---|---|
-| [just-replay](skills/just-replay) | Makes films and pictures from your replays: cameras, actors, lights, titles, music, photos and exports. Also helps set the mod up, and picks a video format that fits your screen | Just Replay 1.4.7 | [just-replay.zip](https://github.com/laforetbrut/just-replay-resources/raw/main/downloads/just-replay.zip) |
+| [just-replay](skills/just-replay) | Makes films and pictures from your replays: cameras, actors, lights, titles, music, photos and exports. Also helps set the mod up, and picks a video format that fits your screen | Just Replay 1.4.8 | [just-replay.zip](https://github.com/laforetbrut/just-replay-resources/raw/main/downloads/just-replay.zip) |
 
 The skill follows the version of the mod: with another version, some tools may be missing or work differently.
 
 ### What is new in this version
 
-- Made for Just Replay 1.4.7: 152 tools, 90 settings, the 3D eyebrows and expressions, the arm guard, the audio settings.
-- Nine complete examples, each one played in the game and checked in pictures: a shot around the player, a dialogue,
+- Made for Just Replay 1.4.8: 153 tools, 98 settings. Your assistant can now find the highlights of a replay by itself,
+  check a film with a quick preview, and say why an export is slow.
+- The advice that worked around faults of 1.4.7 is gone: the mod fixed them (bullet time, end of the film, photo scene).
+- Nine complete examples, each one played in the game (on 1.4.7) and checked in pictures: a shot around the player, a dialogue,
   a fight, a posed photo, a music clip, a vertical cover, a trailer of a build, a comic scene with expressions and one
   long shot without a cut. Each lists its calls, its checks and the result to expect.
 - The workflow of a film comes first in `SKILL.md`, with a table of which file to read for which request. The 150 KB
@@ -60,7 +62,7 @@ Never share the token found in `config/justreplay-client.json`.
 
 The skill folder holds 371 emotes in `skills/just-replay/emotes/`. Copy the ones you want into the `justreplay/emotes/`
 folder of your game directory: they show up at once in the emote list of every actor, and an assistant plays them with
-`CUSTOM_EMOTE` (see [the guide](skills/just-replay/references/emotes.md)). With Just Replay 1.4.7 no emote puts an arm through
+`CUSTOM_EMOTE` (see [the guide](skills/just-replay/references/emotes.md)). From Just Replay 1.4.7 on, no emote puts an arm through
 the head any more; the guide says which ones were checked.
 
 ## Help
@@ -87,15 +89,17 @@ qui apprend à un assistant IA à se servir d'un mod.
 
 | Skill | Ce qu'elle fait | Prévue pour | Téléchargement |
 |---|---|---|---|
-| [just-replay](skills/just-replay) | Fait des films et des images à partir de tes replays : caméras, acteurs, lumières, titres, musique, photos et exports. Aide aussi à configurer le mod, et choisit un format vidéo adapté à ton écran | Just Replay 1.4.7 | [just-replay.zip](https://github.com/laforetbrut/just-replay-resources/raw/main/downloads/just-replay.zip) |
+| [just-replay](skills/just-replay) | Fait des films et des images à partir de tes replays : caméras, acteurs, lumières, titres, musique, photos et exports. Aide aussi à configurer le mod, et choisit un format vidéo adapté à ton écran | Just Replay 1.4.8 | [just-replay.zip](https://github.com/laforetbrut/just-replay-resources/raw/main/downloads/just-replay.zip) |
 
 La skill suit la version du mod : avec une autre version, certains outils peuvent manquer ou marcher autrement.
 
 ### Ce qui change dans cette version
 
-- Prévue pour Just Replay 1.4.7 : 152 outils, 90 réglages, les sourcils 3D et les expressions, la garde contre les bras
-  dans la tête, les réglages audio.
-- Neuf exemples complets, chacun joué dans le jeu et vérifié en images : un plan autour du joueur, un dialogue, un
+- Prévue pour Just Replay 1.4.8 : 153 outils, 98 réglages. Ton assistant sait maintenant trouver seul les moments forts
+  d'un replay, vérifier un film avec un aperçu rapide et dire pourquoi un export est lent.
+- Les conseils qui contournaient des défauts de la 1.4.7 sont partis : le mod les a corrigés (bullet time, fin du film, scène
+  photo).
+- Neuf exemples complets, chacun joué dans le jeu (en 1.4.7) et vérifié en images : un plan autour du joueur, un dialogue, un
   combat, une photo posée, un clip musical, une couverture verticale, la bande-annonce d'une construction, une scène
   comique avec expressions et un plan-séquence. Chacun donne ses appels, ses vérifications et le résultat attendu.
 - Le déroulé d'un film ouvre `SKILL.md`, avec un tableau « quel fichier lire pour quelle demande ». La liste des outils
@@ -141,7 +145,7 @@ Ne partage jamais le jeton qui se trouve dans `config/justreplay-client.json`.
 
 Le dossier de la skill contient 371 émotes dans `skills/just-replay/emotes/`. Copie celles que tu veux dans le dossier
 `justreplay/emotes/` du dossier de ton jeu : elles apparaissent aussitôt dans la liste des émotes de chaque acteur, et un
-assistant les joue avec `CUSTOM_EMOTE` (voir [le guide](skills/just-replay/references/emotes.md)). Avec Just Replay 1.4.7, plus aucune
+assistant les joue avec `CUSTOM_EMOTE` (voir [le guide](skills/just-replay/references/emotes.md)). Depuis Just Replay 1.4.7, plus aucune
 émote ne passe un bras dans la tête ; le guide dit lesquelles ont été vérifiées.
 
 ## Aide

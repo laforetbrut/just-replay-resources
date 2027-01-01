@@ -146,7 +146,7 @@ Copies an action of one actor (found by its tick and type, as edit_actor_action 
 
 *changes things (refused when `readOnly` is on)*
 
-Changes how a recorded entity shows in the replay and the videos, as the Entities tab does: hidden (from hideFrom to hideTo), its sounds scaled or muted, scaled, glowing, a recorded player's skin layers, body parts, armor and skin changes; set_offset moves it by an offset from a tick. reset drops every change of the entity. hide_type and show_type hide every entity of a type (entity=... is then left out). Actors are edited with edit_actor.
+Changes how a recorded entity shows in the replay and the videos, as the Recorded tab does: hidden (from hideFrom to hideTo), its sounds scaled or muted, scaled, glowing, a recorded player's skin layers, body parts, armor and skin changes; set_offset moves it by an offset from a tick. reset drops every change of the entity. hide_type and show_type hide every entity of a type (entity=... is then left out). Actors are edited with edit_actor.
 
 | Argument | Type | Limits | Description |
 |---|---|---|---|

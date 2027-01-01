@@ -111,7 +111,7 @@ Titles stay out of the top 15 % and the bottom 20 %. A phone video is 8 to 15 se
 - Brows follow the voice by themselves once the person has switched on the setting "3D eyebrows" (off by default) and
   `edit_face` gave the character brows; add an expression (`EXPRESSION` action, `name|ticks|intensity`) only
   for the beat that must read from far: surprised on a shock, angry on a threat, sad on bad news, skeptical on a lie.
-- Hands stay below the chin: an emote whose arm goes up by the head is safe in 1.4.7 (the arm guard moves it), but still
+- Hands stay below the chin: an emote whose arm goes up by the head is safe from 1.4.7 on (the arm guard moves it), but still
   check a close-up at the frame where the arm is highest.
 
 ## Before you build: write the plan
