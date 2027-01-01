@@ -9,7 +9,9 @@ Tool arguments are in `tools.md` (one file per theme). Read the step you are on,
    answer says other mods were used, ask the person or pass `force: true` when they agreed. If a replay is already
    open and it is the right one, keep it.
 2. **Look before you edit.** `get_project` (summary) shows the existing edit. `list_markers` gives the person's own
-   notes ("best moment", "wide shot here"): they often say what is wanted. `list_entities` / `get_entity` /
+   notes ("best moment", "wide shot here"): they often say what is wanted. `find_highlights {}` searches the recording
+   for deaths, bosses, explosions, big falls and fights and marks the best ones, once: use it before looking through a
+   long replay picture by picture. `list_entities` / `get_entity` /
    `get_entity_track {"id": "recorder"}` tell where the subject is and how it moves over the shot; `ground_height
    {"x": .., "z": .., "radius": 0}` gives the terrain for placing actors and low cameras (`radius` is required, 0 for one
    column; `belowY` for the ground under an arch, a roof or a bridge).
@@ -77,9 +79,9 @@ Tool arguments are in `tools.md` (one file per theme). Read the step you are on,
      motion, `overlays` skeleton, collisions, feet, hands; `angles` for the numbers), `lab_check` lists collisions,
      limits, sliding feet, props and overlapping actors with their frame, `lab_save` keeps it in the library and
      `close_animation_lab` goes back with the replay and the project untouched.
-   - Recorded entities: `edit_entity` hides, moves, scales, mutes or reskins them. The recording player is hidden
-     in projects made since 1.4.3: `set_editor_view {"projectHidesRecorder": false}` shows it again,
-     `{"hideRecorder": true}` hides it for this session only.
+   - Recorded entities: `edit_entity` hides, moves, scales, mutes or reskins them. The recording player shows in
+     a new project; `set_editor_view {"projectHidesRecorder": true}` hides it (projects made by 1.4.3 to 1.4.7 start
+     hidden: `false` shows it), `{"hideRecorder": true}` hides it for this session only.
    - Light: `edit_light` (spot or point light, `aimAt`, `values.intensity`, `cone`; `aim: "TARGET"` with
      `aimTarget` and `aimPart: "HEAD"` keeps it on an actor's head as it moves, `aim: "POINT"` with `aimPoint` on a
      spot; `values.flicker` blinks a second for a failing lamp, the same on every export; `values.beam` 0 to 1 shows
@@ -107,7 +109,7 @@ Tool arguments are in `tools.md` (one file per theme). Read the step you are on,
    - Timing: `timeline_tracks` reads the timeline row by row (blocks and their keys); `timeline_edit` moves blocks
      together (`move` with `ids` and `delta`), sets their range and fades, splits them, and moves, stretches or
      aligns keys. One call is one undo step.
-   - 2D layers over the film (Edit and effects tab): `edit_composition {"action": "add"}` makes the film's
+   - 2D layers over the film (Layers tab): `edit_composition {"action": "add"}` makes the film's
      composition (game picture at the bottom); `edit_comp_layer` adds solids, shapes, texts and adjustment layers
      (top = index 0), `edit_comp_effect` puts blurs, glows or colour effects on them; `list_compositions` reads it all.
      Values of a keyed property go in as keys at `tick`. Exports and `render_frame` carry the composition.
@@ -141,8 +143,11 @@ Tool arguments are in `tools.md` (one file per theme). Read the step you are on,
    state is `failed`/`cancelled`. `active: false` at 100 % is not the end: the parts are joined and the sound added
    (`finishing`); only `done: true` means the file is complete, and `soundMissing: true` that it has no sound. Films and sequences
    (`export_film`, `start_sequence_export`): `get_sequence`, same states. A first percent of 0 for a while is normal
-   (chunks load before the first frame). An export renders every frame for real: count roughly the shot length times
-   ten on an average PC, much more on a weak one; use `HD_720` for drafts. Stay with it until it ends and report
+   (chunks load before the first frame). An export renders every frame for real. The graphics
+   card encodes the video when it can, which makes it several times faster than before 1.4.8; without one, count
+   minutes for a short film. For a draft, `start_export` with `"preview": true` writes the same film and sound in a small
+   size. `encoder: "PROCESSOR"` gives the smallest file. `timings` in the answer of `get_export` says which step was the
+   slowest. Stay with it until it ends and report
    the real file and length; if your client cannot wait that long, say the export is still running, give the
    expected file and tell the person how to check it (`get_export` / `get_sequence`, or the export folder).
    An export that a crash stopped is listed by `list_exports` under `interrupted`: `resume_export` goes on from
@@ -189,8 +194,7 @@ Tool arguments are in `tools.md` (one file per theme). Read the step you are on,
   short animation into the photo folder of the exports (`photo/` under the export folder), `get_photo` tells when it is written. `save_photo_preset`
   and `apply_photo_preset` keep a look. `photo_lights` places lights by hand: `editable` turns the rig into lights
   that stay where they are, `add` with `position` and `aimPoint`, `update`, `remove`, and `copy_to_scene` puts them
-  into the film as projected lights (they are saved in the preset). The photo scene stays shown after the picture: frames and exports of the film then lose titles and other
-  actors and keep the photo grade. Take photos last, or switch back with `photo_setup {"onlySubjects": false,
-  "lights": "NONE", "grade": "NONE", "background": "WORLD", "groundShadow": false}`, and reopen the replay before
-  the film export if titles are still missing. Without photo tools, a transparent still is a one
+  into the film as projected lights (they are saved in the preset). The photo scene stays on the person's screen after
+  the picture, never in frames or exports of the film: `photo_setup {"open": false}` leaves it and keeps it for later.
+  Without photo tools, a transparent still is a one
   frame `start_export` with `format: "png"` and `transparent: true`.

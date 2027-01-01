@@ -9,7 +9,7 @@ The person does this, the assistant cannot:
 
 1. Open the Just Replay settings: the gear of the replay editor, or the **Config** button of Just Replay in the
    Mods list (NeoForge and Forge).
-2. Section **MCP server (AI assistants)**: switch on **Start the MCP server**, press **Done**. A toast gives the
+2. Category **AI and services** (or type "MCP" in the search field): switch on **Start the MCP server**, press **Done**. A toast gives the
    address, by default `http://127.0.0.1:24464/mcp`. An **MCP** badge stays in the top left corner while it listens
    (never in videos); its dot turns green on each call.
 3. The token is written the first time the server starts, in `.minecraft/config/justreplay-client.json`, section

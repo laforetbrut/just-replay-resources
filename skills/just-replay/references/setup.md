@@ -63,7 +63,8 @@ server's rules about recording); `playback.serverResourcePacks` `CACHED` shows t
 ## 6. Apply
 
 - **Settings screen** (best): guide the person to it (gear of the replay list or of the editor; on Forge and
-  NeoForge also Mods, Just Replay, Config), name the section and the setting with the words of their language,
+  NeoForge also Mods, Just Replay, Config). Its search field finds a setting by name or by what it does. Name the category
+  and the setting with the words of their language,
   then **Done**.
 - **The file** `config/justreplay-client.json` of the game folder, only when all of this holds: you can edit
   files, the game is **closed**, the person said yes, and you made a copy of the file first. Change only the agreed
@@ -86,19 +87,38 @@ Then tell what worked and what did not, in one short list. Never claim a step yo
 
 | Problem | Check | Fix |
 |---|---|---|
-| No MCP badge | Settings, **MCP server (AI assistants)**, **Start the MCP server** | switch it on, **Done**; a toast gives the address |
+| No MCP badge | Settings, **AI and services**, **Start the MCP server** | switch it on, **Done**; a toast gives the address |
 | Refused token (HTTP 401) | the client sends `Authorization: Bearer <token>` with the token of `mcp.token` | the person copies it again into the client; emptying it makes a new one at the next start |
 | Port busy (toast "port in use") | another program has 24464 | another **Port** (`mcp.port`) in the game and the same in the client |
 | The client does not see the tools | game running, badge on, client restarted after adding the server | `connect.md`, section of the client |
 | FFmpeg missing | the message "Cannot run FFmpeg" | step 3 |
 | Empty or black video | `render_frame` of the same range; a shader pack on? `transparent` with a pack comes out opaque | export again without the shader pack for that shot; a transparent export needs vanilla rendering |
 | Not enough memory or video memory | `get_screen` (`javaFreeMemoryMB`, `videoMemoryMB`, `maxRenderSide`) | a smaller size or `fps`; a size above `maxRenderSide` renders at window size and FFmpeg scales it |
-| Slow export | `motionBlur` on? 4K? 120 fps? | turn motion blur off, 1080p, 60 or 30 fps; the export is frame exact whatever the speed |
+| Slow export | `timings` of `get_export` (or the `Export times` line of the game log): the slowest step, the encoder used. Then `motionBlur`, 4K, 120 fps | **Video encoder** (`export.encoder`) on `AUTOMATIC` and an up to date graphics driver; motion blur off, 1080p, 60 or 30 fps; a quick preview to check the film first |
+| Video files too large | the encoder used | `export.encoder` `PROCESSOR` (slower, smaller), a higher `export.crf`, or `HEVC` / `AV1` (`export.videoFormat`) when the card encodes them and the place it goes to plays them |
+| "My character is not in the replay" | the project was made by 1.4.3 to 1.4.7, which hid it: the recording is fine | answer yes when the editor asks, or **Show my character**; new projects show it |
+| REC sign in the way | the pause menu hides it in one click | `recording.recordingSign`: `SHOWN`, `DISCREET` (red dot) or `HIDDEN`; the recording goes on and videos never show it |
 | Chunks missing in the video | `export.settleOnCuts` on? `playback.viewDistance`? | keep `settleOnCuts` on, raise `export.warmupFrames`, raise the view distance; with Distant Horizons `distantHorizonsExportWait` |
 | Shaders | which pack, which shot | post effects of the mod show over packs; when a pack hides something, turn it off for that shot |
 | Text too small or too large | **Interface size** (`editor.interfaceScale`) | 0 = Auto, -1 = the game's GUI scale, 1 to 8 fixed; Ctrl+- / Ctrl++ in the editor, Ctrl+0 back to Auto |
 | No sound | the replay has sound when played? audio clips muted (`get_project` section `audio`)? | game sounds go quiet outside x0.5 to x2 speed; MP3 must be converted to OGG or WAV |
 | Export stopped (crash) | `list_exports` lists it under `interrupted` | `resume_export` goes on from the last part (`export.resumeSeconds`, 10 s by default); or the title screen's Resume |
+
+### What 1.4.8 changed for the person
+
+- **One way in**: the **Just Replay** button of the title menu or the pause menu, or **F10**: record, replays, exports,
+  photos, settings, help. **Ctrl + K** or the magnifying glass finds buttons, settings, replays and help pages.
+- **Editor tabs in five families**: Film (cameras, speed, markers), Characters (added, recorded), World and effects
+  (weather and time, picture), Text and sound, Export. Rare tools are behind **More**: Storyboard, Scene tree, Particles
+  and lights, Presets, Layers.
+- **Old names**: Entities is now **Recorded**, Overlays **Texts and images**, Effects **Picture**, Scene FX **Particles
+  and lights**.
+- **Highlights**: a saved recording is searched by itself (`recording.highlights`), the Markers tab lists what was found.
+- **Express clip**: 10, 20 or 30 seconds from a highlight, wide or vertical, made without an assistant. Name it to someone
+  who only wants a quick clip.
+- **Export frame** (`export.exportFrame`, off by default): shows in the editor what a vertical, square or cinema export
+  leaves out. Never in the video.
+- **ModernFix**: closing a replay no longer freezes the game. No need to change its settings any more.
 
 ### Mods and settings added in 1.4.7
 

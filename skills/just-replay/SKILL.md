@@ -9,7 +9,7 @@ Just Replay records Minecraft and replays it in an editor (cameras, actors, effe
 a local MCP server: you see the replay as pictures and drive the editor with tools. Every change goes through the
 editor's own code, is saved at once and can be undone (`undo`).
 
-Written for Just Replay **1.4.7** (`get_state` gives the version that answers). On an older mod some tools are
+Written for Just Replay **1.4.8** (`get_state` gives the version that answers). On an older mod some tools are
 missing; on a newer one trust what `tools/list` returns.
 
 ## Making a film
@@ -21,7 +21,9 @@ missing; on a newer one trust what `tools/list` returns.
    away (`directing.md`, "Vertical"). Positions in the examples are samples: take the ground and the places from
    your replay.
 2. **Look at the replay.** `get_state` first (version, replay open?). `list_replays`, `open_replay`. Then `get_project`,
-   `list_markers` (the person's notes), `get_entity_track` of who moves, `ground_height` (it needs `radius`), and a few
+   `list_markers` (the person's notes),
+   `find_highlights` (deaths, bosses, explosions, fights, found for you and marked on the timeline),
+   `get_entity_track` of who moves, `ground_height` (it needs `radius`), and a few
    pictures: `render_frames` with a free camera (`camera: "free"` needs `x`, `y`, `z`). Find the place and the moment
    before planning.
 3. **Plan the shots** on paper: a line per shot with its ticks, size, camera, what happens, how it cuts. Read
@@ -32,7 +34,8 @@ missing; on a newer one trust what `tools/list` returns.
 5. **Check in pictures, not in numbers.** `scene_state`, `check_film`, `check_camera_path`, then `contact_sheet` and
    `render_frames` at the start, middle and end of each shot, and look at them. Fix, look again. A defect found in a
    draft costs seconds; found in the export it costs the render.
-6. **Export and report.** `start_export` or `export_film` at `HD_720` for a draft, then the real size. Wait for `done`.
+6. **Export and report.** `start_export` with `"preview": true` for a quick draft (`HD_720` for `export_film`), then the
+   real size. Wait for `done`.
    Tell the person the file, its length and size, what you assumed, and what is not perfect.
 
 ## Which file to read
@@ -87,8 +90,7 @@ move any object), `audio` (sound, beats, voices, subtitles), `montage` (shots, s
 
 A film that looks clean is made of checks, not of luck.
 
-1. **No camera in a block or in an actor.** `check_film` (it reads the whole replay, not only your film: ignore what it
-   lists after your end tick, or about the hidden recorder) (`camera_in_block`, `camera_in_entity`) and, for keyframed
+1. **No camera in a block or in an actor.** `check_film` (`camera_in_block`, `camera_in_entity`) and, for keyframed
    cameras, `check_camera_path {"camera": "project"}` (it must come back `clear`). Neither sees a camera inside an
    empty room: `contact_sheet` does. Close shots stand at least a block and a half from the face. Move the camera, not
    the actors.
@@ -100,7 +102,7 @@ A film that looks clean is made of checks, not of luck.
 3. **Safe defaults.** 16:9, `FULL_HD_1080`, 30 fps (60 for music or fast action, if the computer keeps up:
    `get_screen`), no motion blur unless asked (`0.3` to `0.5`), one grade at most, fades of 8 to 12 ticks, titles in
    the lower or upper fifth and 5 % from an edge, subtitles with `burnIn` and `safeArea`, sound at -14 LUFS for video
-   sites. Draft at `HD_720` first on anything over 10 seconds. Ask before changing a setting of the person's.
+   sites. Draft with `"preview": true` first on anything over 10 seconds. Ask before changing a setting of the person's.
 4. **Actors stand on something.** Leave `y` out so the feet go on the ground, a seat comes from `seat_actor`, a walk
    from `walk_actor`; two actors never share one skin (`same_skin`) or one spot (`overlap`). Props are `mainHand` and
    `offHand`. Hold emotes keep their last pose until their action ends: end them on purpose.
@@ -119,8 +121,8 @@ A film that looks clean is made of checks, not of luck.
 9. **One change at a time you can undo.** `batch` for a set of related edits, `undo {"steps": n}` for a wrong one. A `batch` is one undo step and
    is not safe to run twice (it adds the actors twice): `scene_state` before repeating. Keep
    the person's own cameras, markers and actors: add yours, named clearly.
-10. **Photos last.** The photo scene stays shown after a photo and changes what frames and exports show. Finish and
-    export the film first (`references/workflow.md`, "Photo mode").
+10. **Leave the photo scene.** Frames and exports of the film never show it, but the person's screen does until
+    `photo_setup {"open": false}` (the scene is kept): call it once the photo is written.
 11. **Cameras are cut in.** A camera you add shows in no frame and no export until `edit_cut` puts it on the track,
     and the track needs an end (`edit_cut {"action": "end", "tick": T}`: read `trackEnd` in the answer).
 
@@ -134,8 +136,11 @@ A film that looks clean is made of checks, not of luck.
   is the exception, and reads backwards from behind or above). Set `max_screen` (percent of the frame height) to 4
   to 8 on a burst the camera will be near. A `BEAM` stays on its line with the default speed 0.
 - **Speed.** Speed keys go from 0.1 to 8: 0 does not exist. For a stopped picture use a freeze (`edit_speed
-  add_freeze`). A freeze with `orbit` and `push` (bullet time) did not move the camera in 1.4.7 exports: judge it in
-  a draft.
+  add_freeze`). With `orbit` and `push` the camera turns around its target and
+  moves in while the picture holds (bullet time), in the preview and in the export.
+- **Encoder.** By default the graphics card encodes when it can. `HEVC` and `AV1` exist only on a card that encodes them:
+  elsewhere the file is H.264. `timings` of `get_export` names what was used.
+- **Express clip.** While the person makes one, the tools that change the film answer that it is busy: wait, or ask.
 - **Lights.** At most 16 are drawn at once, the nearest and brightest.
 - **Emotes.** The legs of an emote do not follow a path (play it standing or accept sliding). Arms through the head
   are corrected by the mod from 1.4.7 on: `references/emotes.md`.

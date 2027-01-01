@@ -34,7 +34,10 @@ Starts a video export of the open replay as the export screen does: the project'
 | `keepLiveSound` | boolean |  | The sounds playing in the game when the export starts go on instead of being stopped (music of other mods). Only what the player hears: the video's sound is built from the replay either way. The player's setting when left out, off by default. |
 | `extractFades` | boolean |  | For a range that is only part of the film: true fades in and out at the ends of the range, false keeps the project's fades where the film starts and ends, so the video is exactly that part of the film. The player's setting when left out, true by default. |
 | `reuseParts` | boolean |  | mp4 only: parts of an earlier export of the same range and settings whose shots did not change are taken instead of rendered again (exports longer than resumeSeconds, in parts of that length); the parts of this one are kept for the next. get_export gives partsReused. The player's setting when left out, off by default. |
-| `loudness` | number | -30 to -9 | Integrated loudness of the sound in LUFS, -30 to -9 (-14 for most video sites), for this export only; the project's target (set_audio_mix loudness, the Audio tab) when left out. |
+| `encoder` | one of `AUTOMATIC`, `GRAPHICS_CARD`, `PROCESSOR` |  | mp4 only: AUTOMATIC encodes on the graphics card when one of its encoders works, else with a fast x264; GRAPHICS_CARD does the same and tells the player when none works; PROCESSOR is x264 at its usual pace, slower with smaller files. A size limit always uses the processor. The timings of get_export name the encoder used. The player's setting when left out. |
+| `videoFormat` | one of `H264`, `HEVC`, `AV1` |  | mp4 only: H264 plays everywhere; HEVC and AV1 write smaller files, only on a graphics card that encodes them. Where the card cannot, with a size limit, with the encoder PROCESSOR or for a preview, the video is in H264: the timings of get_export tell which was written. The player's setting when left out. |
+| `preview` | boolean | default `false` | mp4 only: a quick preview to check the film before the real export. The same film and sound, at most 720 pixels on its short side and 30 frames a second, encoded as fast as this computer can, without motion blur or size limit; its name ends with _preview and a crash loses it. The player's settings do not change. |
+| `loudness` | number | -30 to -9 | Integrated loudness of the sound in LUFS, -30 to -9 (-14 for most video sites), for this export only; the project's target (set_audio_mix loudness, the Sound tab) when left out. |
 | `stems` | boolean | default `false` | Also writes the voices (voice chat and voice tracks), the sound effects (game sounds and tracks of sound effects only) and the music (the other tracks) as WAVs beside the file: <name>.voices.wav, <name>.effects.wav, <name>.music.wav (audio.<stem>.wav inside a PNG folder), as long as the film, at its loudness gain. Off by default. |
 | `queue` | boolean | default `false` | Puts the export at the end of the export queue instead of starting it now: it starts once the exports before it are done, while this replay is open. get_export_queue follows it, cancel_queued_export takes it back. |
 
@@ -50,7 +53,7 @@ Exports every shot on its selected take, in storyboard order, joined with their 
 | `resolution` | one of `WINDOW`, `HD_720`, `FULL_HD_1080`, `QHD_1440`, `UHD_2160` |  | Size (the export settings when left out). |
 | `aspect` | string |  | Picture format: WIDE (16:9), VERTICAL (9:16), SQUARE (1:1), PORTRAIT (4:5), CINEMA (21:9) or SCREEN, or the ratio itself ("9:16"). The export settings when left out. |
 | `aspects` | array of string | 0 to 6 items | Several picture formats, one film each, e.g. ["16:9", "9:16"]. |
-| `loudness` | number | -30 to -9 | Integrated loudness of the sound in LUFS, -30 to -9 (-14 for most video sites), for this export only; the project's target (set_audio_mix loudness, the Audio tab) when left out. |
+| `loudness` | number | -30 to -9 | Integrated loudness of the sound in LUFS, -30 to -9 (-14 for most video sites), for this export only; the project's target (set_audio_mix loudness, the Sound tab) when left out. |
 | `fps` | integer | 10 to 240 | Frames per second. |
 | `crf` | integer | 0 to 51 | Quality, 0 best to 51 worst. |
 
@@ -58,7 +61,7 @@ Exports every shot on its selected take, in storyboard order, joined with their 
 
 *reads only*
 
-How the video export goes: running or not, file, range, frames written of how many, percent, time spent and left, and how the last export ended (written, failed or cancelled). After the last frame (active false, percent 100) the export is still finishing: parts are joined and the sound added. Only done true means the file is complete; soundMissing tells it was written without its sound. With 'wait' the answer comes once the export is done or the wait ran out. Also gives the file's width and height, its size so far (bytes) and, under a size limit, the limit and the video rate cap.
+How the video export goes: running or not, file, range, frames written of how many, percent, time spent and left, and how the last export ended (written, failed or cancelled). After the last frame (active false, percent 100) the export is still finishing: parts are joined and the sound added. Only done true means the file is complete; soundMissing tells it was written without its sound. With 'wait' the answer comes once the export is done or the wait ran out. Also gives the file's width and height, its size so far (bytes) and, under a size limit, the limit and the video rate cap. timings says where the time goes, in milliseconds: warm-up, chunks after cuts, game and picture, read back, waiting for the encoder, last frames, sound, file, check, and the slowest of them.
 
 | Argument | Type | Limits | Description |
 |---|---|---|---|

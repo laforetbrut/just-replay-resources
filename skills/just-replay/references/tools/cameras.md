@@ -43,7 +43,7 @@ Adds, changes, removes or selects a camera of the edit. PATH cameras follow thei
 | `ease` | boolean |  | PATH with CONSTANT_SPEED: starts and stops gently. |
 | `roll` | number | -180 to 180 | STATIC and FOLLOW: roll in degrees (a PATH camera takes it from its keyframes). |
 | `fov` | number | 10 to 150 | STATIC and FOLLOW: vertical field of view in degrees, 10 to 150. |
-| `followMode` | one of `BEHIND`, `SIDE`, `FRONT`, `ORBIT`, `MOUNTED`, `POINTS` |  | FOLLOW: BEHIND, SIDE, FRONT, ORBIT around the target, MOUNTED: fixed to the target, turning and leaning with it, or POINTS: from point to point around it (edit_camera_keyframe). |
+| `followMode` | one of `BEHIND`, `SIDE`, `FRONT`, `ORBIT`, `MOUNTED`, `POINTS`, `EYES` |  | FOLLOW: BEHIND, SIDE, FRONT, ORBIT around the target, MOUNTED: fixed to the target, turning and leaning with it, POINTS: from point to point around it (edit_camera_keyframe), or EYES: what the target sees. |
 | `distance` | number | 0.5 to 256 | FOLLOW: horizontal distance from the target in blocks. |
 | `height` | number | -64 to 128 | FOLLOW: height above the target's eyes in blocks. |
 | `orbitSpeed` | number | -360 to 360 | FOLLOW with ORBIT: degrees per second, negative turns the other way. |
@@ -55,7 +55,7 @@ Adds, changes, removes or selects a camera of the edit. PATH cameras follow thei
 | `lookYaw` | number | -180 to 180 | FOLLOW with MOUNTED: degrees the look turns to the right of the target's nose, 180 looks back. |
 | `lookPitch` | number | -90 to 90 | FOLLOW with MOUNTED: degrees the look points down. |
 | `bank` | number | 0 to 1 | FOLLOW with MOUNTED: share of the target's lean the camera takes, 0 keeps the horizon level. |
-| `frame` | one of `HEADING`, `ATTITUDE` |  | FOLLOW with POINTS: HEADING turns the points with the target and keeps the horizon level, ATTITUDE pitches and leans with it too. |
+| `frame` | one of `HEADING`, `ATTITUDE`, `COMPASS` |  | FOLLOW with POINTS: HEADING turns the points with the target and keeps the horizon level, ATTITUDE pitches and leans with it too, COMPASS keeps them on their side of the world (ahead is south). |
 | `aimForward` | number | -64 to 64 | FOLLOW with POINTS: point looked at, blocks ahead of the target's feet. |
 | `aimUp` | number | -64 to 64 | FOLLOW with POINTS: point looked at, blocks above the target's feet. |
 | `aimRight` | number | -64 to 64 | FOLLOW with POINTS: point looked at, blocks to the right of the target. |
@@ -140,7 +140,7 @@ Adds a new PATH camera holding a ready-made move from the current view and selec
 
 *changes things (refused when `readOnly` is on)*
 
-Edits the cut track, which says which camera is live from which tick. add makes a camera live from a tick (the play head when left out), with a blend of the camera move and a picture transition; update and remove act on the cut at 'tick'; end sets where the cut track ends (left out: with the replay). A video export covers the cut track when there is one.
+Edits the cut track, which says which camera is live from which tick. add makes a camera live from a tick (the play head when left out), with a blend of the camera move and a picture transition; update and remove act on the cut at 'tick'; end sets where the cut track ends (left out: with the replay) and removes the cuts from that tick on, which would never show (removedCuts). A video export covers the cut track when there is one.
 
 | Argument | Type | Limits | Description |
 |---|---|---|---|
@@ -162,7 +162,7 @@ Edits the cut track, which says which camera is live from which tick. add makes 
 
 *changes things (refused when `readOnly` is on)*
 
-Cuts between cameras on every few beats over a range, going round the list: the first beat goes to the first camera, the next cut to the second, and so on. The cuts already in the range are replaced, those before and after stay. The beats are those of the music (detect_beats) or of the tempo set by hand; without any, a beat lasts 10 ticks.
+Cuts between cameras on every few beats over a range, going round the list: the first beat goes to the first camera, the next cut to the second, and so on. The cuts already in the range are replaced, those before and after stay; a beat on the film's own end gets none. The beats are those of the music (detect_beats) or of the tempo set by hand; without any, a beat lasts 10 ticks.
 
 | Argument | Type | Limits | Description |
 |---|---|---|---|
@@ -185,7 +185,7 @@ Places the usual cameras of a scene between two subjects (actors or recorded ent
 | `from` | integer | 0 to 100000000 | First tick of the scene (default: the play head). |
 | `to` | integer | 1 to 100000000 | Last tick of the scene (default: 10 seconds later, at most the end). |
 | `tick` | integer | 0 to 100000000 | Where the subjects are measured (default: the middle of the scene). |
-| `shots` | array, each one of `wide`, `two_shot`, `over_shoulder_a`, `over_shoulder_b`, `single_a`, `single_b`, `close_a`, `close_b` |  | Cameras in film order (default wide, two_shot, over_shoulder_a, over_shoulder_b, close_a, close_b). |
+| `shots` | array, each one of `wide`, `two_shot`, `over_shoulder_a`, `over_shoulder_b`, `single_a`, `single_b`, `close_a`, `close_b` |  | Cameras in film order (default wide, two_shot, over_shoulder_a, over_shoulder_b, close_a, close_b). In a sequence, one given again gets another shot on the same camera; among takes it stays a single take (mergedShots). |
 | `layout` | one of `sequence`, `takes` | default `"sequence"` | sequence: one shot per camera one after the other; takes: one shot with a take per camera. |
 | `side` | one of `auto`, `left`, `right` | default `"auto"` | Side of the line from A to B the cameras stand on; auto takes the side of the camera the video shows at 'tick'. |
 | `follow` | boolean | default `true` | Cameras keep aimed at their subject while it moves. |

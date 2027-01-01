@@ -38,7 +38,7 @@ THEMES = {
     "look": (
         "Reading and looking",
         "first calls of every film: state, project, entities, ground, pictures, checks of a shot",
-        ["get_state", "list_replays", "get_project", "list_markers", "get_marker", "list_files", "get_screen",
+        ["get_state", "list_replays", "get_project", "list_markers", "get_marker", "find_highlights", "list_files", "get_screen",
          "list_entities", "get_entity", "get_entity_track", "list_players", "get_world", "get_block", "ground_height",
          "project_to_screen", "render_frame", "render_frames", "scene_state", "check_camera_path"],
     ),

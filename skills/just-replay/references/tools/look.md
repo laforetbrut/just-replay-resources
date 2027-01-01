@@ -1,10 +1,10 @@
 # Reading and looking
 
-19 tools. Generated from the mod's code: do not edit by hand.
+20 tools. Generated from the mod's code: do not edit by hand.
 
 Times are ticks (20 a second) unless said. Index of all themes: `../tools.md`.
 
-Tools here: `get_state`, `list_replays`, `get_project`, `list_markers`, `get_marker`, `list_files`, `get_screen`, `list_entities`, `get_entity`, `get_entity_track`, `list_players`, `get_world`, `get_block`, `ground_height`, `project_to_screen`, `render_frame`, `render_frames`, `scene_state`, `check_camera_path`.
+Tools here: `get_state`, `list_replays`, `get_project`, `list_markers`, `get_marker`, `find_highlights`, `list_files`, `get_screen`, `list_entities`, `get_entity`, `get_entity_track`, `list_players`, `get_world`, `get_block`, `ground_height`, `project_to_screen`, `render_frame`, `render_frames`, `scene_state`, `check_camera_path`.
 
 ### `get_state` (Just Replay state)
 
@@ -60,6 +60,14 @@ One marker of a replay by its id (from list_markers): name, full note, type, tim
 |---|---|---|---|
 | `id` | string | required | Id of the marker. |
 | `replay` | string |  | Id of a saved replay (the 'id' field of list_replays). Leave it out for the replay open in the game. |
+
+### `find_highlights` (Find the highlights)
+
+*changes things (refused when `readOnly` is on)*
+
+Searches the recording of the open replay for its highlights (deaths, players killed, bosses, advancements, explosions, low health, big falls, fights) and puts the best ones on the timeline as markers, once: a recording already searched gives what was found then, and markers deleted since do not come back. Each highlight gives the tick it happens at, the ticks it runs over, its importance, who it is about and where.
+
+No arguments.
 
 ### `list_files` (Files for the edit)
 

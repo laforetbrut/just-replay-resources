@@ -1,6 +1,6 @@
 # Troubleshooting
 
-What the server answers, what it means, what to do. Messages are quoted as the 1.4.7 server gives them (`...` stands
+What the server answers, what it means, what to do. Messages are quoted as the server gives them (`...` stands
 for what depends on your call). A refused call changed nothing: fix the argument and call again.
 
 ## Messages of the server
@@ -27,26 +27,25 @@ for what depends on your call). A refused call changed nothing: fix the argument
 | `Argument 'sections' takes a list of: overview, cameras, cuts, ...` (`get_project`) | there is no `shots` section | `get_shots` gives the storyboard |
 | `'to' (60) must be after 'from' (60)` (`start_export`) | a one tick range | for a single picture use `render_export_frame` |
 | `Argument 'fps' must be a whole number from 10 to 240 (got 1)` | fps limits | 10 or more |
-| `Unknown argument 'from'. Arguments of this tool: every` (`check_film`) | it checks the whole cut track | read only the issues inside your range |
+| `Unknown argument 'from'. Arguments of this tool: every` (`check_film`) | it always checks the whole film, up to the end you gave it | call it without a range |
 | `The film has no shot to check: no storyboard shot, no cut and no camera keyframe` | nothing is cut yet | `edit_cut` a camera in first |
+| `The player is making an express clip: the film is out of reach until that screen is left, ...` | the person has that screen open | wait until they leave it, or ask |
 | `connection: ...`, HTTP 401 or 403 | server off, wrong token | `connect.md` |
 
 ## Symptoms with no message
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| A frame shows only grass or sky | the camera looks at nothing, or the recorder (the only subject) is hidden: projects made since 1.4.3 hide it | `set_editor_view {"projectHidesRecorder": false, "hideRecorder": false}` when the recorder is the subject; else aim at your actors |
+| A frame shows only grass or sky | the camera looks at nothing, or the recorder (the only subject) is hidden: projects made by 1.4.3 to 1.4.7 hide it, the editor asks the person once whether to show it | `set_editor_view {"projectHidesRecorder": false, "hideRecorder": false}` when the recorder is the subject; else aim at your actors |
 | A camera you added does not show in `render_frames` | it is not cut in | `edit_cut {"action": "add", "tick": T, "camera": "<name>"}` |
-| `standard_shots` made fewer shots than you asked | the same camera type twice is merged | ask for each type once, then `edit_shots {"action": "add", "camera": "<name>", "from": .., "to": ..}` for a repeat |
 | The close cameras of `standard_shots` cut people at the edge or sit near a wall | they stand about 1.5 blocks away and are pulled in front of walls (`pulledInFrontOfWall`) | move them with `edit_camera update` (`x`, `y`, `z` together, `yaw`, `pitch`), keep the side of the line, look again |
 | `camera_preset` ends inside a house, or the base is a speck | it starts from the current view; `ESTABLISHING` is pulled in front of walls | `set_camera` at a good spot first, or write `keyframes`. `check_film` and `check_camera_path` do not see a camera inside an empty room: look at `contact_sheet` |
 | Presets zoom in oddly | the current view carries the lens of a photo (`fov` 24) | `set_camera` with `fov` 60 to 70 before the preset |
-| The export is much longer than the film | the cut track has no end, or a cut sits on the tick where you set the end (`cut_on_beats` puts one on `to`) | `edit_cut {"action": "remove", "tick": T}`, then `edit_cut {"action": "end", "tick": T}`; the answer's `trackEnd` must be your end |
-| `check_film` lists something at ticks after your film | it samples the cut track to the end of the replay | ignore those ticks |
-| `check_film` flags the recorder, or an overlap with it (its name is the player's) (`in_head`, `feet_in_ground`) | the hidden recorder is still checked | ignore it when it is hidden and not in your shot |
-| A title is missing from frames and exports, other actors are gone, the picture is graded | the photo scene is still shown after a photo | see "Photo mode" in `workflow.md`: reopen the replay, or switch the photo scene off; take photos last |
+| The export is much longer than the film | the cut track has no end | `edit_cut {"action": "end", "tick": T}`, which also removes the cuts from there on; the answer's `trackEnd` must be your end |
+| The person's screen still shows the photo, not the film | the photo scene stays open after a picture (frames and exports of the film are right) | `photo_setup {"open": false}`, or **Leave the photo scene** at the top of the editor's view |
 | The export file name has `_00m15s-00m21s` added | the setting "range in file name" | `get_export` and `list_exports` give the real name |
-| A freeze with `orbit` and `push` holds the picture and the camera does not move | seen on 1.4.7 in exports with static, follow and path cameras | judge it in a draft; if nothing moves, keep the freeze without them |
+| An export is slow | many causes | read `timings` in the answer of `get_export`: it gives the time of each step, the slowest one and the encoder used. Advise only after that |
+| The video is H.264 though you asked `HEVC` or `AV1` | the graphics card cannot encode it, or the export has a size limit, `encoder: "PROCESSOR"` or `preview` | normal: H.264 plays everywhere |
 | Eyebrows do not show | the setting `eyebrows` is off by default and no tool switches it | ask the person: Just Replay settings, Editor, 3D eyebrows; then `edit_face` `auto_place` and `update` with `"brows": true` |
 | `list_media_services` answers `"services": []` | no voice service set up | subtitles only, and say so |
 | `scene_state` says an actor's feet are `sunk` | it sits: the feet go under the seat by the pose's lift | normal after `seat_actor` |
