@@ -93,7 +93,7 @@ No arguments.
 
 *reads only*
 
-The entities of the replay world at a tick: id, ref, UUID, type, name, recorded entity or editor actor, position, rotation, velocity (blocks per second), health, equipment (vanilla slots, then the slots of Curios, Accessories and Trinkets as curios:<slot>, accessories:<slot>, trinkets:<group>/<slot>), vehicle and passengers. Filters: types, source, a name, a sphere around a point, a marker or an entity. Nearest first around a centre, by id otherwise; one page at a time (nextOffset gives the next one).
+The entities of the replay world at a tick: id, ref, UUID, type, name, recorded entity or editor actor, position, rotation, velocity (blocks per second), health, equipment (vanilla slots, then the slots of Curios, Accessories and Trinkets as curios:<slot>, accessories:<slot>, trinkets:<group>/<slot>), vehicle and passengers. Filters: types, source, a name, a sphere around a point, a marker or an entity. Nearest first around a centre, by id otherwise; one page at a time: when entities are left out, more says how many and nextOffset gives the next page.
 
 | Argument | Type | Limits | Description |
 |---|---|---|---|
@@ -107,7 +107,7 @@ The entities of the replay world at a tick: id, ref, UUID, type, name, recorded 
 | `marker` | string |  | Id of a marker to look around: a POINT marker's spot or an ENTITY marker's entity. |
 | `near` | string |  | Ref, UUID or id of an entity to look around. |
 | `radius` | number | 0 to 4096 | Radius of the sphere in blocks (32 when a centre is given). |
-| `limit` | integer | 1 to 200, default `50` | Most entities given. |
+| `limit` | integer | 1 to 200, default `200` | Most entities given. |
 | `offset` | integer | 0 to 1000000, default `0` | Entities skipped first, to page through a long list. |
 | `detail` | one of `summary`, `full` | default `"summary"` | summary or full (adds size, eye position, pose, custom name, item names; at most 50 entities a page). |
 

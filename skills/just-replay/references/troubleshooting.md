@@ -47,6 +47,11 @@ for what depends on your call). A refused call changed nothing: fix the argument
 | An export is slow | many causes | read `timings` in the answer of `get_export`: it gives the time of each step, the slowest one and the encoder used. Advise only after that |
 | The video is H.264 though you asked `HEVC` or `AV1` | the graphics card cannot encode it, or the export has a size limit, `encoder: "PROCESSOR"` or `preview` | normal: H.264 plays everywhere |
 | Eyebrows do not show | the setting `eyebrows` is off by default and no tool switches it | ask the person: Just Replay settings, Editor, 3D eyebrows; then `edit_face` `auto_place` and `update` with `"brows": true` |
+| Floating texts of the server are in the picture | they are part of the recording | `set_editor_view {"hideFloatingTexts": true}`, or `edit_entity` for one alone. Before 1.4.9 neither works on them: frame them out, or update the mod |
+| Black bars float in the picture with a shader pack | before 1.4.9, the faint background of a floating text turned black under shaders | update the mod to 1.4.9 |
+| An export with recorded sounds fails at its very end | before 1.4.9, the file was thrown away when the sound was slightly shorter than the picture | update the mod to 1.4.9 |
+| `list_entities` misses somebody you can see | only part of the list was given: 50 entities by default before 1.4.9, 200 since | pass `limit` 200, then ask again with `offset` at `nextOffset`, or filter by `types` or around a point |
+| Memory grows by about 200 MB each time a replay opens, in a pack with KubeJS | before 1.4.9, its scripts stayed in memory | update the mod to 1.4.9; until then the person restarts the game now and then |
 | `list_media_services` answers `"services": []` | no voice service set up | subtitles only, and say so |
 | `scene_state` says an actor's feet are `sunk` | it sits: the feet go under the seat by the pose's lift | normal after `seat_actor` |
 | The play head moves between calls | playback was left running | `set_playback {"playing": false}` before looking at a tick |

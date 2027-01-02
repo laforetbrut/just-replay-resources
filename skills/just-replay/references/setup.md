@@ -104,6 +104,13 @@ Then tell what worked and what did not, in one short list. Never claim a step yo
 | No sound | the replay has sound when played? audio clips muted (`get_project` section `audio`)? | game sounds go quiet outside x0.5 to x2 speed; MP3 must be converted to OGG or WAV |
 | Export stopped (crash) | `list_exports` lists it under `interrupted` | `resume_export` goes on from the last part (`export.resumeSeconds`, 10 s by default); or the title screen's Resume |
 
+### What 1.4.9 changed for the person
+
+- **Hide the floating texts**: in the Recorded tab, all the holograms of a server at once, or one by one in the list.
+- **Cosmetic Armor Reworked** (NeoForge 1.21.1): players keep their cosmetic armor in replays. A recording made before
+  1.4.9 shows only what it holds: what a player had set before it started can be missing, and no tool brings it back.
+- **KubeJS** (Minecraft 1.21.1 and 26.1.2): opening many replays no longer fills the memory, no restart needed for that.
+
 ### What 1.4.8 changed for the person
 
 - **One way in**: the **Just Replay** button of the title menu or the pause menu, or **F10**: record, replays, exports,
