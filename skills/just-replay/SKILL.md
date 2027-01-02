@@ -9,7 +9,7 @@ Just Replay records Minecraft and replays it in an editor (cameras, actors, effe
 a local MCP server: you see the replay as pictures and drive the editor with tools. Every change goes through the
 editor's own code, is saved at once and can be undone (`undo`).
 
-Written for Just Replay **1.4.8** (`get_state` gives the version that answers). On an older mod some tools are
+Written for Just Replay **1.4.9** (`get_state` gives the version that answers). On an older mod some tools are
 missing; on a newer one trust what `tools/list` returns.
 
 ## Making a film
@@ -142,6 +142,8 @@ A film that looks clean is made of checks, not of luck.
   elsewhere the file is H.264. `timings` of `get_export` names what was used.
 - **Express clip.** While the person makes one, the tools that change the film answer that it is busy: wait, or ask.
 - **Lights.** At most 16 are drawn at once, the nearest and brightest.
+- **Floating texts.** A replay made on a server often shows its holograms. Look for them on the first frames, and hide them
+  for a film unless they are the subject: `set_editor_view {"hideFloatingTexts": true}` (1.4.9, `references/workflow.md`).
 - **Emotes.** The legs of an emote do not follow a path (play it standing or accept sliding). Arms through the head
   are corrected by the mod from 1.4.7 on: `references/emotes.md`.
 - **Eyebrows.** 3D brows and expressions need the setting "3D eyebrows" (off by default, no tool switches it): ask.

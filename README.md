@@ -16,8 +16,10 @@ The skill follows the version of the mod: with another version, some tools may b
 
 ### What is new in this version
 
-- Made for Just Replay 1.4.8: 153 tools, 98 settings. Your assistant can now find the highlights of a replay by itself,
-  check a film with a quick preview, and say why an export is slow.
+- Made for Just Replay 1.4.9: 153 tools, 98 settings. Your assistant can now hide the floating texts of a server, one by
+  one or all together, and sees up to 200 entities at once instead of 50.
+- Since 1.4.8 it finds the highlights of a replay by itself, checks a film with a quick preview, and says why an export
+  is slow.
 - The advice that worked around faults of 1.4.7 is gone: the mod fixed them (bullet time, end of the film, photo scene).
 - Nine complete examples, each one played in the game (on 1.4.7) and checked in pictures: a shot around the player, a dialogue,
   a fight, a posed photo, a music clip, a vertical cover, a trailer of a build, a comic scene with expressions and one
@@ -95,8 +97,10 @@ La skill suit la version du mod : avec une autre version, certains outils peuven
 
 ### Ce qui change dans cette version
 
-- Prévue pour Just Replay 1.4.8 : 153 outils, 98 réglages. Ton assistant sait maintenant trouver seul les moments forts
-  d'un replay, vérifier un film avec un aperçu rapide et dire pourquoi un export est lent.
+- Prévue pour Just Replay 1.4.9 : 153 outils, 98 réglages. Ton assistant sait maintenant masquer les textes flottants
+  d'un serveur, un par un ou tous ensemble, et voit jusqu'à 200 entités d'un coup au lieu de 50.
+- Depuis la 1.4.8, il trouve seul les moments forts d'un replay, vérifie un film avec un aperçu rapide et dit pourquoi un
+  export est lent.
 - Les conseils qui contournaient des défauts de la 1.4.7 sont partis : le mod les a corrigés (bullet time, fin du film, scène
   photo).
 - Neuf exemples complets, chacun joué dans le jeu (en 1.4.7) et vérifié en images : un plan autour du joueur, un dialogue, un

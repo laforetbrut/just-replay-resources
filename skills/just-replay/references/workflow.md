@@ -11,7 +11,7 @@ Tool arguments are in `tools.md` (one file per theme). Read the step you are on,
 2. **Look before you edit.** `get_project` (summary) shows the existing edit. `list_markers` gives the person's own
    notes ("best moment", "wide shot here"): they often say what is wanted. `find_highlights {}` searches the recording
    for deaths, bosses, explosions, big falls and fights and marks the best ones, once: use it before looking through a
-   long replay picture by picture. `list_entities` / `get_entity` /
+   long replay picture by picture. `list_entities` (200 by default; `more` in the answer says some are left) / `get_entity` /
    `get_entity_track {"id": "recorder"}` tell where the subject is and how it moves over the shot; `ground_height
    {"x": .., "z": .., "radius": 0}` gives the terrain for placing actors and low cameras (`radius` is required, 0 for one
    column; `belowY` for the ground under an arch, a roof or a bridge).
@@ -82,6 +82,9 @@ Tool arguments are in `tools.md` (one file per theme). Read the step you are on,
    - Recorded entities: `edit_entity` hides, moves, scales, mutes or reskins them. The recording player shows in
      a new project; `set_editor_view {"projectHidesRecorder": true}` hides it (projects made by 1.4.3 to 1.4.7 start
      hidden: `false` shows it), `{"hideRecorder": true}` hides it for this session only.
+   - Floating texts of a server (holograms, names over invisible armor stands): `set_editor_view {"hideFloatingTexts": true}`
+     hides them all in the project, frames and exports included, `false` brings them back; `edit_entity` hides one alone.
+     Your own texts and titles stay.
    - Light: `edit_light` (spot or point light, `aimAt`, `values.intensity`, `cone`; `aim: "TARGET"` with
      `aimTarget` and `aimPart: "HEAD"` keeps it on an actor's head as it moves, `aim: "POINT"` with `aimPoint` on a
      spot; `values.flicker` blinks a second for a failing lamp, the same on every export; `values.beam` 0 to 1 shows
